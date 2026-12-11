@@ -9,15 +9,12 @@ import {
   Instagram,
   MailOpen,
   MapPin,
-  Moon,
   Pause,
   Play,
   Send,
-  Sun,
   X,
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage.tsx';
-import { ThemeHeaderMotif, ThemeSectionDivider } from '../components/ThemeMotif.tsx';
 import { InvitationAudioController } from '../lib/ambientAudio.ts';
 import type { InvitationRecord, RsvpRecord, WeddingEvent } from '../types/domain.ts';
 
@@ -55,9 +52,6 @@ declare global {
 
 interface ThemePalette {
   isDark: boolean;
-  hasDualMode: boolean;
-  dayLabel?: string;
-  nightLabel?: string;
   bg: string;
   surface: string;
   cardBg: string;
@@ -65,191 +59,15 @@ interface ThemePalette {
   title: string;
   muted: string;
   accent: string;
-  secondaryAccent: string;
   border: string;
   buttonBg: string;
   buttonText: string;
 }
 
-function getThemePalette(componentKey?: string, nightMode = false): ThemePalette {
-  if (componentKey === 'jawa-keraton') {
-    if (nightMode) {
-      return {
-        isDark: true,
-        hasDualMode: true,
-        dayLabel: 'Sogan Keraton',
-        nightLabel: 'Malam Kraton',
-        bg: '#1A130E',
-        surface: '#241A13',
-        cardBg: '#2B1F17',
-        text: '#F5EAD6',
-        title: '#F7D47A',
-        muted: '#C7B59B',
-        accent: '#DFBC7D',
-        secondaryAccent: '#89A38E',
-        border: 'rgba(223, 188, 125, 0.2)',
-        buttonBg: '#C9953B',
-        buttonText: '#1A130E',
-      };
-    }
-    return {
-      isDark: false,
-      hasDualMode: true,
-      dayLabel: 'Sogan Keraton',
-      nightLabel: 'Malam Kraton',
-      bg: '#FAF3E6',
-      surface: '#EFE0C7',
-      cardBg: '#FFFBF3',
-      text: '#332016',
-      title: '#6B3E26',
-      muted: '#6E5341',
-      accent: '#B8822A',
-      secondaryAccent: '#4B6656',
-      border: 'rgba(107, 62, 38, 0.16)',
-      buttonBg: '#6B3E26',
-      buttonText: '#FAF3E6',
-    };
-  }
-
-  if (componentKey === 'betawi-bapang') {
-    if (nightMode) {
-      return {
-        isDark: true,
-        hasDualMode: true,
-        dayLabel: 'Surya Betawi',
-        nightLabel: 'Malam Batavia',
-        bg: '#131F1C',
-        surface: '#1A2B26',
-        cardBg: '#1F332E',
-        text: '#F7EFE0',
-        title: '#FCE081',
-        muted: '#B6C7BF',
-        accent: '#E0A33A',
-        secondaryAccent: '#C83E37',
-        border: 'rgba(224, 163, 58, 0.22)',
-        buttonBg: '#E0A33A',
-        buttonText: '#131F1C',
-      };
-    }
-    return {
-      isDark: false,
-      hasDualMode: true,
-      dayLabel: 'Surya Betawi',
-      nightLabel: 'Malam Batavia',
-      bg: '#FDF6EA',
-      surface: '#F2E2C7',
-      cardBg: '#FFFDF8',
-      text: '#3D241C',
-      title: '#146356',
-      muted: '#6E5448',
-      accent: '#C98A24',
-      secondaryAccent: '#146356',
-      border: 'rgba(20, 99, 86, 0.16)',
-      buttonBg: '#146356',
-      buttonText: '#FDF6EA',
-    };
-  }
-
-  if (componentKey === 'bali-pura') {
-    if (nightMode) {
-      return {
-        isDark: true,
-        hasDualMode: true,
-        dayLabel: 'Senja Ubud',
-        nightLabel: 'Purnama Nusa',
-        bg: '#141D1B',
-        surface: '#1D2926',
-        cardBg: '#22312D',
-        text: '#F6EFE2',
-        title: '#F4D27A',
-        muted: '#B5C2BC',
-        accent: '#C99542',
-        secondaryAccent: '#B5653D',
-        border: 'rgba(201, 149, 66, 0.22)',
-        buttonBg: '#C99542',
-        buttonText: '#141D1B',
-      };
-    }
-    return {
-      isDark: false,
-      hasDualMode: true,
-      dayLabel: 'Senja Ubud',
-      nightLabel: 'Purnama Nusa',
-      bg: '#FAF4E8',
-      surface: '#EFE1C8',
-      cardBg: '#FFFDF7',
-      text: '#3B281E',
-      title: '#1F574A',
-      muted: '#6D5748',
-      accent: '#B8802E',
-      secondaryAccent: '#B5653D',
-      border: 'rgba(31, 87, 74, 0.16)',
-      buttonBg: '#1F574A',
-      buttonText: '#FAF4E8',
-    };
-  }
-
-  if (componentKey === 'kyoto-sakura') {
-    if (nightMode) {
-      return {
-        isDark: true,
-        hasDualMode: true,
-        dayLabel: 'Senja Sakura',
-        nightLabel: 'Malam Indigo',
-        bg: '#161724',
-        surface: '#202233',
-        cardBg: '#26293D',
-        text: '#F7ECEA',
-        title: '#F2C1BA',
-        muted: '#B7B5C9',
-        accent: '#E5B9A8',
-        secondaryAccent: '#C65366',
-        border: 'rgba(229, 185, 168, 0.2)',
-        buttonBg: '#E5B9A8',
-        buttonText: '#161724',
-      };
-    }
-    return {
-      isDark: false,
-      hasDualMode: true,
-      dayLabel: 'Senja Sakura',
-      nightLabel: 'Malam Indigo',
-      bg: '#FDF2F0',
-      surface: '#F4D9D4',
-      cardBg: '#FFFBF9',
-      text: '#472329',
-      title: '#9B2C3E',
-      muted: '#7D5158',
-      accent: '#B67754',
-      secondaryAccent: '#9B2C3E',
-      border: 'rgba(155, 44, 62, 0.15)',
-      buttonBg: '#9B2C3E',
-      buttonText: '#FDF2F0',
-    };
-  }
-
-  if (componentKey === 'minimalist-alabaster') {
-    return {
-      isDark: false,
-      hasDualMode: false,
-      bg: '#FAF8F5',
-      surface: '#F2EDE6',
-      cardBg: '#FFFFFF',
-      text: '#23201C',
-      title: '#23201C',
-      muted: '#6E685F',
-      accent: '#9A8470',
-      secondaryAccent: '#6B7463',
-      border: 'rgba(35, 32, 28, 0.11)',
-      buttonBg: '#23201C',
-      buttonText: '#FAF8F5',
-    };
-  }
-
+function getThemePalette(componentKey?: string): ThemePalette {
   if (componentKey === 'sage-botanical') {
     return {
       isDark: false,
-      hasDualMode: false,
       bg: '#F4F6F2',
       surface: '#E9EFE6',
       cardBg: '#FAFBF9',
@@ -257,7 +75,6 @@ function getThemePalette(componentKey?: string, nightMode = false): ThemePalette
       title: '#1C2920',
       muted: '#526357',
       accent: '#3E5C47',
-      secondaryAccent: '#3E5C47',
       border: 'rgba(28, 41, 32, 0.12)',
       buttonBg: '#273C2E',
       buttonText: '#F4F6F2',
@@ -266,7 +83,6 @@ function getThemePalette(componentKey?: string, nightMode = false): ThemePalette
   if (componentKey === 'obsidian-evening') {
     return {
       isDark: true,
-      hasDualMode: false,
       bg: '#151412',
       surface: '#1E1C19',
       cardBg: '#211F1B',
@@ -274,7 +90,6 @@ function getThemePalette(componentKey?: string, nightMode = false): ThemePalette
       title: '#F5F1E8',
       muted: '#B5ACA0',
       accent: '#CFAF7D',
-      secondaryAccent: '#CFAF7D',
       border: 'rgba(245, 241, 232, 0.14)',
       buttonBg: '#E6D5B8',
       buttonText: '#151412',
@@ -282,7 +97,6 @@ function getThemePalette(componentKey?: string, nightMode = false): ThemePalette
   }
   return {
     isDark: false,
-    hasDualMode: false,
     bg: '#FAF8F5',
     surface: '#F2EDE4',
     cardBg: '#FFFFFF',
@@ -290,7 +104,6 @@ function getThemePalette(componentKey?: string, nightMode = false): ThemePalette
     title: '#1C1917',
     muted: '#655E57',
     accent: '#8C6A4A',
-    secondaryAccent: '#8C6A4A',
     border: 'rgba(28, 25, 23, 0.12)',
     buttonBg: '#1C1917',
     buttonText: '#FAF8F5',
@@ -344,7 +157,6 @@ export default function InvitationPage() {
   const [notFoundMsg, setNotFoundMsg] = useState('');
   const [isOpened, setIsOpened] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [nightMode, setNightMode] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [lightboxUrl, setLightboxUrl] = useState<{ url: string; caption: string } | null>(null);
 
@@ -569,7 +381,7 @@ export default function InvitationPage() {
     );
   }
 
-  const palette = getThemePalette(componentKey, nightMode);
+  const palette = getThemePalette(componentKey);
   const { coupleData, eventsData, loveStory, giftsData, sectionConfig } = invitation;
   const coupleShort = `${coupleData.groom.nickname} & ${coupleData.bride.nickname}`;
   const coverImage = invitation.coverImageUrl || invitation.theme?.thumbnailUrl;
@@ -663,12 +475,7 @@ export default function InvitationPage() {
             </div>
           </div>
 
-          {/* Architectural Papercut Trim & Quote Block */}
-          <ThemeHeaderMotif
-            componentKey={componentKey}
-            accentColor={palette.accent}
-            secondaryColor={palette.secondaryAccent}
-          />
+          {/* Quote Block */}
           {coupleData.openingQuote && (
             <div
               className="px-7 sm:px-10 py-10 text-center space-y-4 border-b"
@@ -710,10 +517,6 @@ export default function InvitationPage() {
               >
                 Dua Hati, Satu Langkah
               </h2>
-              <ThemeSectionDivider
-                componentKey={componentKey}
-                accentColor={palette.accent}
-              />
             </div>
 
             <div className="space-y-10">
@@ -1230,29 +1033,8 @@ export default function InvitationPage() {
         </footer>
       </main>
 
-      {/* Floating Ambiance & Music Controls */}
+      {/* Floating Music Control */}
       <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
-        {palette.hasDualMode && (
-          <button
-            type="button"
-            onClick={() => setNightMode((v) => !v)}
-            aria-label={nightMode ? `Ubah ke mode ${palette.dayLabel}` : `Ubah ke mode ${palette.nightLabel}`}
-            title={nightMode ? palette.dayLabel : palette.nightLabel}
-            className="w-11 h-11 rounded-full flex items-center justify-center border shadow-sm transition-transform hover:scale-105"
-            style={{
-              backgroundColor: palette.cardBg,
-              color: palette.text,
-              borderColor: palette.border,
-            }}
-          >
-            {nightMode ? (
-              <Sun className="w-4 h-4" strokeWidth={1.75} />
-            ) : (
-              <Moon className="w-4 h-4" strokeWidth={1.75} />
-            )}
-          </button>
-        )}
-
         {sectionConfig?.showMusic !== false && (
           <button
             type="button"
