@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" fill="none">
+  <defs>
+    <linearGradient id="bgHero" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5EFE7"/>
+      <stop offset="55%" stop-color="#ECE3D6"/>
+      <stop offset="100%" stop-color="#DFD3C3"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="32%" r="45%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bgHero)"/>
+  <circle cx="300" cy="260" r="240" fill="url(#sunGlow)"/>
+  <path d="M90 780V330C90 214.02 184.02 120 300 120C415.98 120 510 214.02 510 330V780" stroke="#9A8470" stroke-width="1.2" stroke-opacity="0.45"/>
+  <path d="M116 780V336C116 234.38 198.38 152 300 152C401.62 152 484 234.38 484 336V780" stroke="#9A8470" stroke-width="0.9" stroke-opacity="0.28"/>
+  <!-- Minimalist continuous-line couple silhouette -->
+  <path d="M236 335C236 302 259 278 286 278C313 278 332 300 332 332C332 364 309 388 284 388C260 388 236 367 236 335Z" stroke="#23201C" stroke-width="1.6" stroke-opacity="0.78"/>
+  <path d="M312 315C319 294 337 282 358 284C384 286 402 310 399 338C396 364 374 384 350 382" stroke="#23201C" stroke-width="1.6" stroke-opacity="0.78" stroke-linecap="round"/>
+  <path d="M188 680C196 540 228 446 286 420C318 406 346 418 362 444" stroke="#23201C" stroke-width="1.6" stroke-opacity="0.75" stroke-linecap="round"/>
+  <path d="M416 680C406 538 380 450 332 426" stroke="#23201C" stroke-width="1.6" stroke-opacity="0.75" stroke-linecap="round"/>
+  <!-- Joined hands & bouquet gesture -->
+  <path d="M278 525C292 508 318 509 332 527C318 542 293 542 278 525Z" stroke="#9A8470" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Delicate botanical stems -->
+  <path d="M162 630C178 560 198 505 228 468" stroke="#6B7463" stroke-width="1.3" stroke-opacity="0.8" stroke-linecap="round"/>
+  <path d="M186 558C168 548 158 534 156 518C173 522 184 536 186 558Z" stroke="#6B7463" stroke-width="1.2" fill="#6B7463" fill-opacity="0.14"/>
+  <path d="M204 514C222 504 233 490 236 474C219 478 208 492 204 514Z" stroke="#6B7463" stroke-width="1.2" fill="#6B7463" fill-opacity="0.14"/>
+  <path d="M440 622C426 556 406 508 378 474" stroke="#6B7463" stroke-width="1.3" stroke-opacity="0.8" stroke-linecap="round"/>
+  <path d="M418 556C435 546 444 533 446 517C429 521 419 535 418 556Z" stroke="#6B7463" stroke-width="1.2" fill="#6B7463" fill-opacity="0.14"/>
+  <text x="300" y="726" text-anchor="middle" fill="#6E685F" font-family="Georgia, serif" font-size="15" letter-spacing="5">THE WEDDING DAY</text>
+</svg>

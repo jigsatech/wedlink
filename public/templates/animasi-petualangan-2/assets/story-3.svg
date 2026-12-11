@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">
+  <defs>
+    <linearGradient id="st3Sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2b45"/>
+      <stop offset="60%" stop-color="#354d6e"/>
+      <stop offset="100%" stop-color="#5d6f89"/>
+    </linearGradient>
+    <radialGradient id="st3Moon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="100%" stop-color="#f2dfa0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="st3Firefly" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9bd"/>
+      <stop offset="100%" stop-color="#f7c85c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Starry twilight sky -->
+  <rect width="480" height="600" fill="url(#st3Sky)"/>
+  <circle cx="126" cy="112" r="54" fill="url(#st3Moon)" opacity="0.45"/>
+  <circle cx="126" cy="112" r="22" fill="#fff6d4"/>
+  <!-- Stars -->
+  <g fill="#fff8de" opacity="0.85">
+    <circle cx="52" cy="58" r="2"/><circle cx="212" cy="48" r="1.8"/><circle cx="318" cy="72" r="2.2"/>
+    <circle cx="404" cy="54" r="1.6"/><circle cx="436" cy="128" r="2"/><circle cx="268" cy="134" r="1.5"/>
+    <circle cx="72" cy="196" r="1.6"/><circle cx="364" cy="176" r="2"/>
+  </g>
+
+  <!-- Distant silhouettes & lush twilight garden meadow -->
+  <path d="M0 355 Q120 315 245 344 Q370 370 480 326 L480 600 L0 600 Z" fill="#293d39"/>
+  <path d="M0 402 Q240 374 480 402 L480 600 L0 600 Z" fill="#3a5543"/>
+  <!-- Stone pathway -->
+  <path d="M168 600 Q208 480 232 415 L258 415 Q286 480 332 600 Z" fill="#9c8a72"/>
+
+  <!-- Wisteria floral arch behind proposal -->
+  <g stroke="#2a2018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 424 L108 232 C108 128 372 128 372 232 L372 424" fill="none" stroke="#6f4f37" stroke-width="14"/>
+    <path d="M108 424 L108 232 C108 128 372 128 372 232 L372 424" fill="none" stroke="#2a2018" stroke-width="2"/>
+    <!-- Hanging wisteria clusters -->
+    <g fill="#b996d4">
+      <ellipse cx="144" cy="196" rx="12" ry="26"/><ellipse cx="192" cy="168" rx="11" ry="24" fill="#d3b2ea"/>
+      <ellipse cx="240" cy="158" rx="13" ry="28"/><ellipse cx="290" cy="168" rx="11" ry="24" fill="#d3b2ea"/>
+      <ellipse cx="336" cy="196" rx="12" ry="26"/>
+    </g>
+    <!-- Glowing hanging lanterns on arch -->
+    <circle cx="152" cy="242" r="24" fill="url(#st3Firefly)"/>
+    <circle cx="328" cy="242" r="24" fill="url(#st3Firefly)"/>
+    <ellipse cx="152" cy="242" rx="10" ry="13" fill="#ffe68a"/>
+    <ellipse cx="328" cy="242" rx="10" ry="13" fill="#ffe68a"/>
+  </g>
+
+  <!-- Kneeling proposal silhouette in warm lantern light -->
+  <g stroke="#2a2018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Groom kneeling on one knee (left) -->
+    <path d="M158 474 L182 474 L184 440 L204 440 L206 474 L218 474 L216 426 L176 426 Z" fill="#4d5a51"/>
+    <path d="M174 374 C174 366 204 366 206 374 L208 428 L174 428 Z" fill="#e8decb"/>
+    <circle cx="192" cy="354" r="15" fill="#f3cbb0"/>
+    <path d="M177 352 C177 336 198 334 206 344 C208 350 205 356 198 352 C190 348 182 349 177 352 Z" fill="#3a2a21"/>
+    <!-- Extended arm holding ring box -->
+    <path d="M204 384 L232 378" stroke="#e8decb" stroke-width="9"/>
+    <rect x="231" y="370" width="12" height="10" rx="2" fill="#b84a3c"/>
+    <circle cx="237" cy="368" r="3" fill="#fff6b8" stroke="none"/>
+
+    <!-- Bride standing joyfully with hands near heart (right) -->
+    <path d="M266 402 C254 434 248 462 252 476 L306 476 C304 456 294 428 286 402 Z" fill="#e89a94"/>
+    <path d="M264 362 C264 355 286 355 287 362 L286 402 L265 402 Z" fill="#fffaf0"/>
+    <circle cx="275" cy="340" r="14" fill="#f5d0b6"/>
+    <path d="M261 339 C260 321 284 319 290 334 C293 344 289 354 284 356 C281 342 269 338 261 339 Z" fill="#3a2a21"/>
+  </g>
+
+  <!-- Glowing Fireflies -->
+  <g>
+    <circle cx="88" cy="348" r="14" fill="url(#st3Firefly)"/><circle cx="88" cy="348" r="2.5" fill="#fffad6"/>
+    <circle cx="394" cy="336" r="16" fill="url(#st3Firefly)"/><circle cx="394" cy="336" r="3" fill="#fffad6"/>
+    <circle cx="240" cy="282" r="14" fill="url(#st3Firefly)"/><circle cx="240" cy="282" r="2.5" fill="#fffad6"/>
+    <circle cx="142" cy="452" r="12" fill="url(#st3Firefly)"/><circle cx="142" cy="452" r="2" fill="#fffad6"/>
+    <circle cx="348" cy="466" r="14" fill="url(#st3Firefly)"/><circle cx="348" cy="466" r="2.5" fill="#fffad6"/>
+  </g>
+</svg>

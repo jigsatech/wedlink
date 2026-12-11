@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="490" viewBox="0 0 660 490">
+  <defs>
+    <linearGradient id="gazWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3ead9"/>
+      <stop offset="100%" stop-color="#d4c3a7"/>
+    </linearGradient>
+    <linearGradient id="gazRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#90b49d"/>
+      <stop offset="100%" stop-color="#5d846c"/>
+    </linearGradient>
+    <linearGradient id="gazGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef7f4" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#c3dcd6" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="groomSuit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3dcc8"/>
+      <stop offset="100%" stop-color="#bdb399"/>
+    </linearGradient>
+    <linearGradient id="brideGown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="70%" stop-color="#f5ecdd"/>
+      <stop offset="100%" stop-color="#e7d9c5"/>
+    </linearGradient>
+    <linearGradient id="skinWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7d5bc"/>
+      <stop offset="100%" stop-color="#e3b695"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow under gazebo -->
+  <ellipse cx="330" cy="462" rx="285" ry="18" fill="#3e2f23" opacity="0.18"/>
+
+  <!-- Botanical shrubs flanking gazebo -->
+  <g stroke="#3e2f23" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 444 C30 412 52 365 92 362 C112 340 156 355 154 394 C166 418 150 448 110 450 Z" fill="#6b965d"/>
+    <path d="M506 444 C495 410 510 362 552 356 C585 344 625 376 614 416 C618 442 586 452 544 450 Z" fill="#6b965d"/>
+    <!-- Hydrangea & rose blooms on bushes -->
+    <g fill="#f4b1a3">
+      <circle cx="76" cy="396" r="11"/><circle cx="94" cy="382" r="10" fill="#e27d9c"/>
+      <circle cx="114" cy="404" r="12" fill="#f7d2ba"/><circle cx="88" cy="422" r="10"/>
+      <circle cx="552" cy="388" r="11" fill="#e27d9c"/><circle cx="574" cy="376" r="10"/>
+      <circle cx="588" cy="408" r="12" fill="#f7d2ba"/><circle cx="542" cy="418" r="10"/>
+    </g>
+  </g>
+
+  <!-- Gazebo Structure -->
+  <g stroke="#3e2f23" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Stone stepped terrace base -->
+    <rect x="92" y="440" width="476" height="16" rx="4" fill="#d9cbb3"/>
+    <rect x="112" y="426" width="436" height="15" rx="3" fill="#e7dcc8"/>
+
+    <!-- Back interior translucent glass panels -->
+    <rect x="148" y="198" width="364" height="228" fill="url(#gazGlass)"/>
+    <path d="M225 198 L225 426 M330 198 L330 426 M435 198 L435 426" stroke="#859d93" stroke-width="1.6"/>
+    <!-- Decorative glass arch mullions -->
+    <path d="M164 252 Q195 212 225 252 M242 252 Q286 205 330 252 M330 252 Q374 205 418 252 M435 252 Q465 212 496 252" fill="none" stroke="#8fa69d" stroke-width="1.6"/>
+
+    <!-- Wooden balustrade railings (left & right) -->
+    <rect x="140" y="362" width="110" height="64" fill="url(#gazWood)"/>
+    <rect x="410" y="362" width="110" height="64" fill="url(#gazWood)"/>
+    <path d="M160 368 L160 420 M180 368 L180 420 M200 368 L200 420 M220 368 L220 420" stroke="#b09e82" stroke-width="4"/>
+    <path d="M430 368 L430 420 M450 368 L450 420 M470 368 L470 420 M490 368 L490 420" stroke="#b09e82" stroke-width="4"/>
+
+    <!-- 4 Main Timber Pillars -->
+    <rect x="128" y="198" width="18" height="228" fill="url(#gazWood)"/>
+    <rect x="242" y="198" width="16" height="228" fill="url(#gazWood)"/>
+    <rect x="402" y="198" width="16" height="228" fill="url(#gazWood)"/>
+    <rect x="514" y="198" width="18" height="228" fill="url(#gazWood)"/>
+
+    <!-- Center floral arch beam -->
+    <path d="M258 232 Q330 185 402 232" fill="none" stroke="url(#gazWood)" stroke-width="12"/>
+    <path d="M258 232 Q330 185 402 232" fill="none" stroke="#3e2f23" stroke-width="2"/>
+
+    <!-- Ornate Roof & Cupola -->
+    <path d="M98 202 Q330 112 562 202 L540 212 L120 212 Z" fill="url(#gazRoof)"/>
+    <path d="M136 184 Q330 120 524 184" fill="none" stroke="#456552" stroke-width="2"/>
+    <path d="M206 160 L212 202 M330 132 L330 202 M454 160 L448 202" stroke="#4a6c58" stroke-width="2"/>
+    <!-- Cupola lantern top -->
+    <rect x="282" y="96" width="96" height="36" rx="4" fill="url(#gazWood)"/>
+    <rect x="294" y="102" width="72" height="24" fill="url(#gazGlass)"/>
+    <path d="M270 98 Q330 52 390 98 Z" fill="url(#gazRoof)"/>
+    <path d="M330 52 L330 34" stroke="#3e2f23" stroke-width="3"/>
+    <circle cx="330" cy="31" r="5" fill="#d4a04a"/>
+
+    <!-- Draped Bougainvillea & Wisteria along eaves -->
+    <g fill="#d9678a">
+      <circle cx="136" cy="204" r="14"/><circle cx="154" cy="212" r="12" fill="#f09cb5"/>
+      <circle cx="174" cy="204" r="11"/><circle cx="242" cy="204" r="13" fill="#b996d4"/>
+      <circle cx="262" cy="216" r="10" fill="#f4b1a3"/><circle cx="398" cy="214" r="12" fill="#b996d4"/>
+      <circle cx="422" cy="204" r="13"/><circle cx="496" cy="204" r="14" fill="#f09cb5"/>
+      <circle cx="520" cy="212" r="12"/>
+    </g>
+    <g fill="#739c5f">
+      <ellipse cx="145" cy="196" rx="9" ry="5" transform="rotate(-15 145 196)"/>
+      <ellipse cx="252" cy="198" rx="9" ry="5" transform="rotate(15 252 198)"/>
+      <ellipse cx="412" cy="198" rx="9" ry="5" transform="rotate(-15 412 198)"/>
+      <ellipse cx="510" cy="196" rx="9" ry="5" transform="rotate(15 510 196)"/>
+    </g>
+
+    <!-- Fairy string lights under roof -->
+    <path d="M142 214 Q236 244 330 220 Q424 244 518 214" fill="none" stroke="#5a4533" stroke-width="1.4"/>
+    <g fill="#ffe68a" stroke="#d49e38" stroke-width="1">
+      <circle cx="168" cy="222" r="4"/><circle cx="204" cy="230" r="4"/><circle cx="240" cy="231" r="4"/>
+      <circle cx="284" cy="226" r="4"/><circle cx="330" cy="220" r="4"/><circle cx="376" cy="226" r="4"/>
+      <circle cx="420" cy="231" r="4"/><circle cx="456" cy="230" r="4"/><circle cx="492" cy="222" r="4"/>
+    </g>
+  </g>
+
+  <!-- HAPPY GROOM & BRIDE standing arm-in-arm in front of entrance -->
+  <g stroke="#3e2f23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- GROOM (left) -->
+    <!-- Shoes & Trousers -->
+    <ellipse cx="281" cy="436" rx="10" ry="4.5" fill="#5e3e2b"/>
+    <ellipse cx="305" cy="436" rx="10" ry="4.5" fill="#5e3e2b"/>
+    <path d="M274 342 L273 434 L289 434 L293 360 L297 434 L313 434 L312 342 Z" fill="url(#groomSuit)"/>
+    <!-- Jacket torso -->
+    <path d="M268 274 C268 265 316 265 318 275 L320 346 L266 346 Z" fill="url(#groomSuit)"/>
+    <!-- White shirt V & sage tie -->
+    <polygon points="284,270 302,270 293,304" fill="#fffaf0"/>
+    <polygon points="291,274 295,274 296,296 293,303 290,296" fill="#5a856e"/>
+    <!-- Boutonniere -->
+    <circle cx="306" cy="292" r="4" fill="#f4b1a3"/>
+    <!-- Groom head & hair -->
+    <rect x="287" y="256" width="12" height="14" fill="url(#skinWarm)"/>
+    <ellipse cx="293" cy="239" rx="17" ry="20" fill="url(#skinWarm)"/>
+    <path d="M276 237 C274 217 290 210 304 216 C314 221 312 235 309 240 C304 228 290 226 276 237 Z" fill="#3a2a21"/>
+    <circle cx="287" cy="240" r="1.8" fill="#3e2f23" stroke="none"/>
+    <circle cx="299" cy="240" r="1.8" fill="#3e2f23" stroke="none"/>
+    <path d="M288 249 Q293 254 298 249" fill="none" stroke="#3e2f23" stroke-width="1.6"/>
+
+    <!-- BRIDE (right) -->
+    <!-- Flowing sheer veil behind -->
+    <path d="M352 225 C390 245 415 340 422 426 C398 432 372 428 358 418 Z" fill="#ffffff" fill-opacity="0.5" stroke="#c8bfb0" stroke-width="1.5"/>
+    <!-- Ivory kebaya-lace gown skirt -->
+    <path d="M342 324 C324 366 312 414 316 436 C348 446 392 444 416 432 C398 408 382 362 374 324 Z" fill="url(#brideGown)"/>
+    <!-- Delicate skirt folds -->
+    <path d="M348 334 Q338 386 336 432 M360 334 Q362 390 368 435 M370 332 Q382 382 396 428" fill="none" stroke="#d9cbb6" stroke-width="1.4"/>
+    <!-- Gown bodice -->
+    <path d="M338 274 C338 267 376 267 378 275 L374 324 L342 324 Z" fill="url(#brideGown)"/>
+    <!-- Bride arms linked with groom & holding bouquet -->
+    <path d="M338 278 C324 288 318 308 334 316 L342 310 C330 304 334 292 342 286 Z" fill="#fffaf0"/>
+    <path d="M316 278 C324 294 326 308 318 320" fill="none" stroke="url(#groomSuit)" stroke-width="10"/>
+    <!-- Bridal bouquet -->
+    <g>
+      <circle cx="348" cy="316" r="14" fill="#6f9960"/>
+      <circle cx="342" cy="312" r="7" fill="#f7b7a3"/>
+      <circle cx="354" cy="311" r="7" fill="#fff5ea"/>
+      <circle cx="348" cy="320" r="6.5" fill="#e586a2"/>
+    </g>
+    <!-- Bride head, chignon & floral hairpin -->
+    <rect x="352" y="258" width="11" height="12" fill="url(#skinWarm)"/>
+    <ellipse cx="357" cy="242" rx="16" ry="18.5" fill="url(#skinWarm)"/>
+    <path d="M340 242 C339 221 356 216 370 222 C377 227 377 240 373 245 C367 234 352 232 340 242 Z" fill="#3a2a21"/>
+    <circle cx="371" cy="225" r="7.5" fill="#3a2a21"/>
+    <circle cx="366" cy="222" r="4" fill="#f7d2ba"/>
+    <circle cx="351" cy="242" r="1.7" fill="#3e2f23" stroke="none"/>
+    <circle cx="362" cy="242" r="1.7" fill="#3e2f23" stroke="none"/>
+    <path d="M352 250 Q357 255 362 250" fill="none" stroke="#3e2f23" stroke-width="1.6"/>
+    <ellipse cx="346" cy="246" rx="3.5" ry="2" fill="#ed8d7d" opacity="0.45" stroke="none"/>
+    <ellipse cx="367" cy="246" rx="3.5" ry="2" fill="#ed8d7d" opacity="0.45" stroke="none"/>
+  </g>
+</svg>

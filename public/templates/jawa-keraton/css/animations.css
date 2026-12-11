@@ -1,0 +1,126 @@
+/* ============================================================================
+   Keraton Senja Jawa (Wayang & Gebyok Kertas) - GPU Compositor Micro-Animations
+   ============================================================================ */
+
+/* Sprite 2-frame bertumpuk via step-end + negative delay */
+.jw-fr:not(.jw-fr0) {
+  opacity: 0;
+}
+
+@keyframes jw-f2 {
+  0% { opacity: 1; }
+  50.000% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.jw-fr-walk-0 {
+  animation: jw-f2 0.7s step-end infinite;
+  animation-delay: 0s;
+}
+
+.jw-fr-walk-1 {
+  animation: jw-f2 0.7s step-end infinite;
+  animation-delay: -0.35s;
+}
+
+.jw-fr-bow-0 {
+  animation: jw-f2 4.6s step-end infinite;
+  animation-delay: 0s;
+}
+
+.jw-fr-bow-1 {
+  animation: jw-f2 4.6s step-end infinite;
+  animation-delay: -2.3s;
+}
+
+/* Langkah halus Abdi Dalem pembawa Payung Songsong */
+@keyframes jw-langkah {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-0.5deg); }
+  75% { transform: translateY(-5px) rotate(0.5deg); }
+}
+
+.jw-langkah {
+  animation: jw-langkah 0.7s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Ayunan Lampu Robyong & Janur Kuning */
+@keyframes jw-ayun-atas {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+.jw-ayun-atas svg,
+.jw-ayun-atas img {
+  animation: jw-ayun-atas 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform-origin: 50% 0%;
+}
+
+.jw-ayun-b svg,
+.jw-ayun-b img {
+  animation-duration: 6.1s;
+  animation-delay: -2.1s;
+}
+
+/* Napas halus pasangan pengantin Jawa Paes Ageng */
+@keyframes jw-napas {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+.jw-napas svg,
+.jw-napas img {
+  animation: jw-napas 4.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Kepak sayap burung perkutut */
+@keyframes jw-kepak {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.78); }
+}
+
+.jw-kepak svg,
+.jw-kepak img {
+  animation: jw-kepak 0.55s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+/* Kabut teks ramah GPU memakai gradient currentColor (tanpa mask-image) */
+.jw-kabut {
+  color: var(--jw-bg);
+  background: radial-gradient(ellipse 64% 60% at 50% 50%, currentColor 0%, currentColor 58%, transparent 100%) !important;
+}
+
+.jw-kabut-bawah {
+  color: var(--jw-bg);
+  background: linear-gradient(to bottom, transparent 0%, currentColor 32%, currentColor 100%) !important;
+}
+
+.jw-kabut-atas {
+  color: var(--jw-bg);
+  background: linear-gradient(to bottom, currentColor 0%, currentColor 55%, transparent 100%) !important;
+}
+
+/* Titik poros zoom 2.5D */
+.jw-asal-50-75 { transform-origin: 50% 75% !important; }
+.jw-asal-50-100 { transform-origin: 50% 100% !important; }
+.jw-asal-50-55 { transform-origin: 50% 55% !important; }
+.jw-asal-50-90 { transform-origin: 50% 90% !important; }
+.jw-asal-0-60 { transform-origin: 0% 60% !important; }
+.jw-asal-100-60 { transform-origin: 100% 60% !important; }
+.jw-asal-50-50 { transform-origin: 50% 50% !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jw-fr,
+  .jw-langkah,
+  .jw-ayun-atas svg,
+  .jw-ayun-atas img,
+  .jw-napas svg,
+  .jw-napas img,
+  .jw-kepak svg,
+  .jw-kepak img {
+    animation: none !important;
+  }
+}

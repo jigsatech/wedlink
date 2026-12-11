@@ -1,0 +1,6 @@
+{
+  "name": "Seremoni — Platform Undangan Digital",
+  "description": "Platform SaaS pembuatan dan pengelolaan undangan pernikahan digital bergaya editorial dengan dashboard admin, dashboard klien, generator tautan WhatsApp, amplop digital, dan RSVP real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

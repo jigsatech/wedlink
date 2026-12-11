@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="240" viewBox="0 0 280 240">
+  <defs>
+    <radialGradient id="avCplBg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#fbf3e6"/>
+      <stop offset="100%" stop-color="#eadbc6"/>
+    </radialGradient>
+    <linearGradient id="avCplSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7d5bc"/>
+      <stop offset="100%" stop-color="#e3b695"/>
+    </linearGradient>
+    <linearGradient id="avSuit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3dcc8"/>
+      <stop offset="100%" stop-color="#bdb399"/>
+    </linearGradient>
+    <linearGradient id="avGown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#ede0cc"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="140" cy="128" rx="124" ry="100" fill="url(#avCplBg)" stroke="#3e2f23" stroke-width="2.2"/>
+
+  <!-- Floral sprigs behind -->
+  <g stroke="#3e2f23" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="96" rx="10" ry="5" fill="#7ba384" transform="rotate(-35 32 96)"/>
+    <circle cx="40" cy="84" r="8" fill="#f4b1a3"/>
+    <ellipse cx="248" cy="96" rx="10" ry="5" fill="#7ba384" transform="rotate(35 248 96)"/>
+    <circle cx="240" cy="84" r="8" fill="#f4b1a3"/>
+    <circle cx="140" cy="36" r="7" fill="#e586a2"/>
+    <circle cx="128" cy="40" r="6" fill="#f7d2ba"/>
+    <circle cx="152" cy="40" r="6" fill="#f7d2ba"/>
+  </g>
+
+  <g stroke="#3e2f23" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <!-- GROOM (left) -->
+    <path d="M44 214 C48 168 74 156 102 156 C128 156 144 168 148 214 Z" fill="url(#avSuit)"/>
+    <polygon points="88,156 116,156 102,202" fill="#fffaf0"/>
+    <polygon points="99,162 105,162 107,194 102,202 97,194" fill="#5a856e"/>
+    <rect x="93" y="136" width="18" height="22" rx="6" fill="url(#avCplSkin)"/>
+    <ellipse cx="102" cy="108" rx="28" ry="33" fill="url(#avCplSkin)"/>
+    <path d="M74 104 C72 68 100 58 122 68 C134 74 134 98 128 106 C120 88 94 84 74 104 Z" fill="#3a2a21"/>
+    <circle cx="93" cy="109" r="2.4" fill="#3e2f23" stroke="none"/>
+    <circle cx="112" cy="109" r="2.4" fill="#3e2f23" stroke="none"/>
+    <path d="M94 124 Q102 132 110 124" fill="none" stroke="#3e2f23" stroke-width="2"/>
+
+    <!-- BRIDE (right) -->
+    <path d="M180 78 C210 92 224 156 226 212 C202 216 178 214 168 206 Z" fill="#ffffff" fill-opacity="0.52" stroke="#c8bfb0" stroke-width="1.6"/>
+    <path d="M132 214 C135 170 156 158 182 158 C208 158 228 170 232 214 Z" fill="url(#avGown)"/>
+    <rect x="174" y="138" width="16" height="22" rx="6" fill="url(#avCplSkin)"/>
+    <ellipse cx="182" cy="112" rx="26" ry="31" fill="url(#avCplSkin)"/>
+    <path d="M156 110 C154 76 180 68 202 78 C212 85 212 104 206 112 C197 95 174 92 156 110 Z" fill="#3a2a21"/>
+    <circle cx="204" cy="84" r="11" fill="#3a2a21"/>
+    <circle cx="198" cy="79" r="5" fill="#f7d2ba"/>
+    <circle cx="173" cy="112" r="2.3" fill="#3e2f23" stroke="none"/>
+    <circle cx="191" cy="112" r="2.3" fill="#3e2f23" stroke="none"/>
+    <path d="M174 126 Q182 133 190 126" fill="none" stroke="#3e2f23" stroke-width="2"/>
+    <ellipse cx="166" cy="120" rx="5" ry="2.8" fill="#ed8d7d" opacity="0.45" stroke="none"/>
+    <ellipse cx="198" cy="120" rx="5" ry="2.8" fill="#ed8d7d" opacity="0.45" stroke="none"/>
+
+    <!-- Small bouquet at bottom center -->
+    <g>
+      <circle cx="142" cy="204" r="15" fill="#6f9960"/>
+      <circle cx="135" cy="199" r="8" fill="#f4b1a3"/>
+      <circle cx="149" cy="199" r="8" fill="#fff5ea"/>
+      <circle cx="142" cy="208" r="7" fill="#e586a2"/>
+    </g>
+  </g>
+</svg>

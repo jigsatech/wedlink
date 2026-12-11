@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" fill="none">
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F3EC"/>
+      <stop offset="100%" stop-color="#E6DDD0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#g4)"/>
+  <rect x="52" y="52" width="696" height="696" stroke="#9A8470" stroke-width="1" stroke-opacity="0.35"/>
+  <path d="M400 180V540" stroke="#6B7463" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round"/>
+  <path d="M400 260C350 236 322 204 316 164C358 172 388 206 400 260Z" stroke="#6B7463" stroke-width="1.4" fill="#6B7463" fill-opacity="0.14"/>
+  <path d="M400 330C450 306 478 274 484 234C442 242 412 276 400 330Z" stroke="#6B7463" stroke-width="1.4" fill="#6B7463" fill-opacity="0.14"/>
+  <path d="M400 410C350 386 322 354 316 314C358 322 388 356 400 410Z" stroke="#6B7463" stroke-width="1.4" fill="#6B7463" fill-opacity="0.14"/>
+  <text x="400" y="654" text-anchor="middle" fill="#6E685F" font-family="Georgia, serif" font-size="22" letter-spacing="6">04 — STILLNESS</text>
+</svg>

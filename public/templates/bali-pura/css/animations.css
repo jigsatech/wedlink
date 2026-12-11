@@ -1,0 +1,127 @@
+/* ============================================================================
+   Pura Senja Bali (Candi Bentar Kertas) - GPU Compositor Micro-Animations
+   Semua animasi memanfaatkan transform & opacity agar berjalan di compositor thread.
+   ============================================================================ */
+
+/* Sprite 2-frame bertumpuk via step-end + negative delay */
+.bl-fr:not(.bl-fr0) {
+  opacity: 0;
+}
+
+@keyframes bl-f2 {
+  0% { opacity: 1; }
+  50.000% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.bl-fr-walk-0 {
+  animation: bl-f2 0.7s step-end infinite;
+  animation-delay: 0s;
+}
+
+.bl-fr-walk-1 {
+  animation: bl-f2 0.7s step-end infinite;
+  animation-delay: -0.35s;
+}
+
+.bl-fr-bow-0 {
+  animation: bl-f2 4.6s step-end infinite;
+  animation-delay: 0s;
+}
+
+.bl-fr-bow-1 {
+  animation: bl-f2 4.6s step-end infinite;
+  animation-delay: -2.3s;
+}
+
+/* Langkah halus pembawa gebogan seirama sprite 2-frame */
+@keyframes bl-langkah {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-0.5deg); }
+  75% { transform: translateY(-5px) rotate(0.5deg); }
+}
+
+.bl-langkah {
+  animation: bl-langkah 0.7s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Ayunan penjor bambu & untaian janur gantung */
+@keyframes bl-ayun-atas {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+.bl-ayun-atas svg,
+.bl-ayun-atas img {
+  animation: bl-ayun-atas 5.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform-origin: 50% 0%;
+}
+
+.bl-ayun-b svg,
+.bl-ayun-b img {
+  animation-duration: 6.3s;
+  animation-delay: -2.2s;
+}
+
+/* Napas halus pasangan */
+@keyframes bl-napas {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+.bl-napas svg,
+.bl-napas img {
+  animation: bl-napas 4.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Kepak sayap burung tropis (1 aset dimampatkan vertikal) */
+@keyframes bl-kepak {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.78); }
+}
+
+.bl-kepak svg,
+.bl-kepak img {
+  animation: bl-kepak 0.55s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+/* Kabut teks ramah GPU memakai gradient currentColor (tanpa mask-image) */
+.bl-kabut {
+  color: var(--bl-bg);
+  background: radial-gradient(ellipse 64% 60% at 50% 50%, currentColor 0%, currentColor 58%, transparent 100%) !important;
+}
+
+.bl-kabut-bawah {
+  color: var(--bl-bg);
+  background: linear-gradient(to bottom, transparent 0%, currentColor 32%, currentColor 100%) !important;
+}
+
+.bl-kabut-atas {
+  color: var(--bl-bg);
+  background: linear-gradient(to bottom, currentColor 0%, currentColor 55%, transparent 100%) !important;
+}
+
+/* Titik poros zoom 2.5D */
+.bl-asal-50-75 { transform-origin: 50% 75% !important; }
+.bl-asal-50-100 { transform-origin: 50% 100% !important; }
+.bl-asal-50-55 { transform-origin: 50% 55% !important; }
+.bl-asal-50-90 { transform-origin: 50% 90% !important; }
+.bl-asal-0-60 { transform-origin: 0% 60% !important; }
+.bl-asal-100-60 { transform-origin: 100% 60% !important; }
+.bl-asal-50-50 { transform-origin: 50% 50% !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-fr,
+  .bl-langkah,
+  .bl-ayun-atas svg,
+  .bl-ayun-atas img,
+  .bl-napas svg,
+  .bl-napas img,
+  .bl-kepak svg,
+  .bl-kepak img {
+    animation: none !important;
+  }
+}

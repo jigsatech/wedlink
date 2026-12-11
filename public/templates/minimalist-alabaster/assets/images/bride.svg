@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 650" width="500" height="650" fill="none">
+  <defs>
+    <linearGradient id="bgBride" x1="0" y1="0" x2="500" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F2EB"/>
+      <stop offset="100%" stop-color="#E5DACB"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="650" fill="url(#bgBride)"/>
+  <path d="M64 620V250C64 147.28 147.28 64 250 64C352.72 64 436 147.28 436 250V620" stroke="#9A8470" stroke-width="1.1" stroke-opacity="0.45"/>
+  <!-- Minimalist portrait line art (Bride) -->
+  <circle cx="250" cy="240" r="56" stroke="#23201C" stroke-width="1.6" stroke-opacity="0.78"/>
+  <path d="M210 198C226 176 268 172 292 192C312 208 318 242 308 268" stroke="#9A8470" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M196 244C182 288 186 342 204 378" stroke="#9A8470" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round"/>
+  <path d="M304 244C318 288 314 342 296 378" stroke="#9A8470" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round"/>
+  <path d="M148 560C156 452 192 372 250 372C308 372 344 452 352 560" stroke="#23201C" stroke-width="1.6" stroke-opacity="0.76" stroke-linecap="round"/>
+  <!-- Botanical veil accent -->
+  <path d="M250 412V510" stroke="#6B7463" stroke-width="1.2" stroke-opacity="0.7"/>
+  <path d="M250 442C232 434 222 420 222 404C239 408 248 422 250 442Z" stroke="#6B7463" stroke-width="1.1" fill="#6B7463" fill-opacity="0.14"/>
+  <path d="M250 468C268 460 278 446 278 430C261 434 252 448 250 468Z" stroke="#6B7463" stroke-width="1.1" fill="#6B7463" fill-opacity="0.14"/>
+  <text x="250" y="596" text-anchor="middle" fill="#6E685F" font-family="Georgia, serif" font-size="13" letter-spacing="4">THE BRIDE</text>
+</svg>

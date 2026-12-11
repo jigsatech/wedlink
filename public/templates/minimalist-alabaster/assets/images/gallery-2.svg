@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F3EDE4"/>
+      <stop offset="100%" stop-color="#DFD4C5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g2)"/>
+  <rect x="44" y="44" width="712" height="512" stroke="#9A8470" stroke-width="1" stroke-opacity="0.35"/>
+  <!-- Interlocking minimalist rings -->
+  <circle cx="355" cy="272" r="96" stroke="#23201C" stroke-width="1.6" stroke-opacity="0.72"/>
+  <circle cx="445" cy="272" r="96" stroke="#9A8470" stroke-width="1.6" stroke-opacity="0.9"/>
+  <text x="400" y="486" text-anchor="middle" fill="#6E685F" font-family="Georgia, serif" font-size="20" letter-spacing="6">02 — PROMISE</text>
+</svg>

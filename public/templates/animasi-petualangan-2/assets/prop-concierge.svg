@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="380" viewBox="0 0 240 380">
+  <defs>
+    <linearGradient id="usherSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7d5bc"/>
+      <stop offset="100%" stop-color="#e3b696"/>
+    </linearGradient>
+    <linearGradient id="usherVest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b967c"/>
+      <stop offset="100%" stop-color="#486e58"/>
+    </linearGradient>
+    <linearGradient id="usherShirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="100%" stop-color="#ebe0cb"/>
+    </linearGradient>
+    <linearGradient id="usherPants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58635a"/>
+      <stop offset="100%" stop-color="#3c463f"/>
+    </linearGradient>
+    <linearGradient id="clipWood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c38e5f"/>
+      <stop offset="100%" stop-color="#98673e"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="122" cy="360" rx="52" ry="10" fill="#3e2f23" opacity="0.18"/>
+
+  <g stroke="#3e2f23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shoes -->
+    <path d="M84 352 C84 344 96 341 108 343 L112 354 C101 356 86 356 84 352 Z" fill="#63402c"/>
+    <path d="M126 353 C126 344 139 342 152 345 L154 356 C141 358 128 357 126 353 Z" fill="#63402c"/>
+
+    <!-- Trousers -->
+    <path d="M94 218 L90 345 L110 345 L118 242 L127 346 L147 346 L146 218 Z" fill="url(#usherPants)"/>
+    <path d="M118 242 L118 220" fill="none" stroke="#2d342f" stroke-width="1.6"/>
+
+    <!-- Waving right arm (viewer's left) -->
+    <path d="M92 140 C74 146 62 138 56 116 L68 112 C74 128 82 132 94 128 Z" fill="url(#usherShirt)"/>
+    <!-- Waving hand -->
+    <path d="M56 116 C51 106 53 96 60 95 C64 95 66 101 66 105 C69 102 73 107 69 114 Z" fill="url(#usherSkin)"/>
+
+    <!-- Torso shirt & vest -->
+    <path d="M90 132 C90 124 146 124 148 134 L152 216 C135 222 104 222 88 215 Z" fill="url(#usherShirt)"/>
+    <path d="M92 131 L110 131 L118 175 L128 131 L146 131 L149 216 C133 221 105 221 90 215 Z" fill="url(#usherVest)"/>
+    <!-- Vest lapels & buttons -->
+    <path d="M110 131 L118 175 L128 131" fill="none" stroke="#3e2f23" stroke-width="1.8"/>
+    <circle cx="118" cy="186" r="2.2" fill="#e5c884"/>
+    <circle cx="118" cy="199" r="2.2" fill="#e5c884"/>
+
+    <!-- Bow tie -->
+    <path d="M118 132 L107 126 L107 137 Z M118 132 L129 126 L129 137 Z" fill="#c8644b"/>
+    <circle cx="118" cy="132" r="3" fill="#b4533c"/>
+
+    <!-- Neck & Head -->
+    <path d="M111 112 L111 130 Q118 135 126 130 L126 112 Z" fill="url(#usherSkin)"/>
+    <path d="M94 82 C94 58 144 58 144 84 C144 107 132 120 118 120 C104 120 94 106 94 82 Z" fill="url(#usherSkin)"/>
+    <!-- Ears -->
+    <path d="M94 86 C89 85 88 94 94 96" fill="url(#usherSkin)"/>
+    <path d="M144 86 C149 85 150 94 144 96" fill="url(#usherSkin)"/>
+
+    <!-- Hair -->
+    <path d="M92 84 C90 54 114 44 134 50 C148 55 150 74 145 86 C142 74 134 68 122 68 C108 68 98 73 92 84 Z" fill="#3a2b22"/>
+    <path d="M104 56 Q118 52 132 58" fill="none" stroke="#5b4638" stroke-width="1.5"/>
+
+    <!-- Glasses & friendly eyes/smile -->
+    <circle cx="108" cy="88" r="7" fill="#ffffff" fill-opacity="0.25" stroke="#3e2f23" stroke-width="1.6"/>
+    <circle cx="127" cy="88" r="7" fill="#ffffff" fill-opacity="0.25" stroke="#3e2f23" stroke-width="1.6"/>
+    <line x1="115" y1="88" x2="120" y2="88" stroke="#3e2f23" stroke-width="1.6"/>
+    <circle cx="108" cy="88" r="2" fill="#3e2f23" stroke="none"/>
+    <circle cx="127" cy="88" r="2" fill="#3e2f23" stroke="none"/>
+    <path d="M103 79 Q108 76 113 78" fill="none" stroke="#3e2f23" stroke-width="1.5"/>
+    <path d="M122 78 Q127 76 132 79" fill="none" stroke="#3e2f23" stroke-width="1.5"/>
+    <path d="M111 103 Q118 109 125 103" fill="none" stroke="#3e2f23" stroke-width="1.8"/>
+    <ellipse cx="101" cy="98" rx="4" ry="2.2" fill="#e88c7d" opacity="0.45" stroke="none"/>
+    <ellipse cx="134" cy="98" rx="4" ry="2.2" fill="#e88c7d" opacity="0.45" stroke="none"/>
+
+    <!-- Left arm holding wooden clipboard -->
+    <path d="M148 135 C163 148 164 168 150 182 L139 175 C148 166 147 154 142 146 Z" fill="url(#usherShirt)"/>
+    <!-- Clipboard -->
+    <g transform="translate(122, 166) rotate(-12)">
+      <rect x="0" y="0" width="44" height="56" rx="4" fill="url(#clipWood)"/>
+      <rect x="5" y="7" width="34" height="44" rx="2" fill="#fdf6e7"/>
+      <rect x="14" y="-4" width="16" height="9" rx="2" fill="#c9b489"/>
+      <line x1="11" y1="16" x2="33" y2="16" stroke="#a69784" stroke-width="1.5"/>
+      <line x1="11" y1="24" x2="31" y2="24" stroke="#a69784" stroke-width="1.5"/>
+      <line x1="11" y1="32" x2="29" y2="32" stroke="#a69784" stroke-width="1.5"/>
+      <line x1="11" y1="40" x2="26" y2="40" stroke="#a69784" stroke-width="1.5"/>
+    </g>
+    <circle cx="144" cy="182" r="7" fill="url(#usherSkin)"/>
+  </g>
+</svg>

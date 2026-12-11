@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">
+  <defs>
+    <linearGradient id="st4Sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ec4e6"/>
+      <stop offset="55%" stop-color="#cfe8ef"/>
+      <stop offset="100%" stop-color="#f9ebd2"/>
+    </linearGradient>
+    <linearGradient id="st4Lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9bcad6"/>
+      <stop offset="100%" stop-color="#699eb0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bright sunlit morning lake sky -->
+  <rect width="480" height="600" fill="url(#st4Sky)"/>
+  <!-- Soft clouds -->
+  <g fill="#ffffff" opacity="0.72">
+    <ellipse cx="110" cy="108" rx="68" ry="24"/><ellipse cx="152" cy="116" rx="48" ry="18"/>
+    <ellipse cx="372" cy="138" rx="64" ry="22"/><ellipse cx="332" cy="146" rx="42" ry="16"/>
+  </g>
+
+  <!-- Misty distant hills & shimmering lake -->
+  <path d="M0 284 Q120 225 250 258 Q365 288 480 236 L480 340 L0 340 Z" fill="#8bb0a6"/>
+  <rect x="0" y="328" width="480" height="122" fill="url(#st4Lake)"/>
+  <!-- Lush meadow foreground -->
+  <path d="M0 434 Q240 404 480 434 L480 600 L0 600 Z" fill="#6f9a5b"/>
+  <path d="M0 472 Q240 448 480 472 L480 600 L0 600 Z" fill="#86ae6c"/>
+
+  <!-- Floral Wedding Arch framing lake -->
+  <g stroke="#3e2f23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 468 L98 228 C98 112 382 112 382 228 L382 468" fill="none" stroke="#a6794f" stroke-width="14"/>
+    <path d="M98 468 L98 228 C98 112 382 112 382 228 L382 468" fill="none" stroke="#3e2f23" stroke-width="2"/>
+    <!-- Sheer white wedding drapery -->
+    <path d="M104 226 C155 215 190 175 240 156 C175 195 148 255 122 456 L104 456 Z" fill="#ffffff" fill-opacity="0.65" stroke="#c8beb0"/>
+    <path d="M376 226 C325 215 290 175 240 156 C305 195 332 255 358 456 L376 456 Z" fill="#ffffff" fill-opacity="0.65" stroke="#c8beb0"/>
+    <!-- Peach rose & foliage garlands -->
+    <g fill="#f4b1a3">
+      <circle cx="118" cy="212" r="14"/><circle cx="144" cy="184" r="13" fill="#e586a2"/>
+      <circle cx="240" cy="144" r="16"/><circle cx="218" cy="150" r="12" fill="#fff3e2"/>
+      <circle cx="262" cy="150" r="12" fill="#fff3e2"/><circle cx="336" cy="184" r="13" fill="#e586a2"/>
+      <circle cx="362" cy="212" r="14"/>
+    </g>
+
+    <!-- Happy Bride & Groom under arch -->
+    <!-- Groom (left) -->
+    <path d="M188 394 L184 486 L202 486 L207 422 L212 486 L229 486 L226 394 Z" fill="#d5cdb6"/>
+    <path d="M182 328 C182 319 229 319 231 329 L232 396 L181 396 Z" fill="#e3dcc8"/>
+    <polygon points="198,324 215,324 206,356" fill="#fffaf0"/>
+    <polygon points="204,328 208,328 209,352 206,356 203,352" fill="#5a856e"/>
+    <circle cx="206" cy="296" r="17" fill="#f3cbb0"/>
+    <path d="M189 294 C188 274 208 269 221 278 C226 284 225 294 221 298 C214 286 198 284 189 294 Z" fill="#3a2a21"/>
+
+    <!-- Bride (right) -->
+    <path d="M254 374 C236 416 226 462 230 486 C262 496 306 494 328 482 C310 456 294 414 286 374 Z" fill="#fffdf8"/>
+    <path d="M250 328 C250 321 288 321 290 329 L286 376 L254 376 Z" fill="#fffdf8"/>
+    <circle cx="270" cy="298" r="16" fill="#f5d0b6"/>
+    <path d="M254 297 C254 277 274 273 285 282 C290 288 289 298 285 302 C278 290 263 288 254 297 Z" fill="#3a2a21"/>
+    <circle cx="284" cy="283" r="7" fill="#3a2a21"/>
+    <!-- Bouquet -->
+    <circle cx="262" cy="366" r="14" fill="#6f9960"/>
+    <circle cx="256" cy="362" r="7" fill="#f4b1a3"/>
+    <circle cx="268" cy="362" r="7" fill="#fff5ea"/>
+    <circle cx="262" cy="370" r="6" fill="#e586a2"/>
+  </g>
+</svg>

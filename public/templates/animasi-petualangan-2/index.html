@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Undangan Pernikahan — Lembah Senja</title>
+  <meta name="description" content="Undangan Pernikahan Digital Interaktif Bernuansa Dunia Cerita Cat Air — Lembah Senja" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="ls-app">
+    <!-- Full-bleed 2.5D Painted World Canvas -->
+    <canvas id="world-canvas" aria-label="Dunia Cerita Interaktif"></canvas>
+
+    <!-- 1. Preloader Overlay -->
+    <div id="preloader" class="ls-preloader" role="status" aria-live="polite">
+      <div class="ls-preloader-card">
+        <div class="ls-lotus-emblem" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+            <path d="M24 8C19 16 19 25 24 32C29 25 29 16 24 8Z" fill="#c8644b" fill-opacity="0.22" stroke="#4a7c6f" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M24 32C16 29 11 22 12 14C17 17 21 23 24 32Z" fill="#4a7c6f" fill-opacity="0.18" stroke="#4a7c6f" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M24 32C32 29 37 22 36 14C31 17 27 23 24 32Z" fill="#4a7c6f" fill-opacity="0.18" stroke="#4a7c6f" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M12 36Q24 41 36 36" stroke="#d4a04a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="ls-preloader-text">Menyiapkan dunia cerita…</p>
+        <div class="ls-progress-track">
+          <div id="preloader-bar" class="ls-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Hero Cover Overlay -->
+    <section id="cover-screen" class="ls-cover" aria-label="Sampul Undangan">
+      <div class="ls-cover-scrim"></div>
+      <div class="ls-cover-content">
+        <p class="ls-eyebrow">The Wedding Of</p>
+        <h1 id="cover-couple" class="ls-cover-title">Nadia &amp; Raka</h1>
+        <div class="ls-divider" aria-hidden="true">
+          <span></span>
+          <i class="ls-divider-dot"></i>
+          <span></span>
+        </div>
+        <p id="cover-date" class="ls-cover-date">14 · 02 · 27</p>
+        <div class="ls-guest-pill">
+          <span class="ls-guest-label">Kepada Yth.</span>
+          <strong id="cover-guest-name">Bapak/Ibu/Saudara/i</strong>
+        </div>
+      </div>
+
+      <div class="ls-cover-cta-wrap">
+        <button id="btn-start" type="button" class="ls-btn-primary ls-btn-hero">
+          <span>Mulai Perjalanan</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Character Selection Overlay -->
+    <div id="char-modal" class="ls-overlay ls-hidden" role="dialog" aria-modal="true" aria-labelledby="char-title">
+      <div class="ls-card ls-char-card">
+        <p class="ls-eyebrow-sm">Selamat Datang</p>
+        <h2 id="char-title" class="ls-modal-title-sm">Pilih Karaktermu</h2>
+        <p class="ls-muted-center">Pilih teman perjalananmu menyusuri Taman Lembah Senja.</p>
+        <div class="ls-char-grid">
+          <button type="button" class="ls-char-option" data-char="man">
+            <div class="ls-char-preview">
+              <img src="assets/char-man.svg" alt="Karakter Tamu Pria" />
+            </div>
+            <span>Tamu Pria</span>
+          </button>
+          <button type="button" class="ls-char-option" data-char="woman">
+            <div class="ls-char-preview">
+              <img src="assets/char-woman.svg" alt="Karakter Tamu Wanita" />
+            </div>
+            <span>Tamu Wanita</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Persistent Game HUD (Visible while exploring) -->
+    <header id="game-hud" class="ls-hud ls-hidden">
+      <div class="ls-hud-top">
+        <!-- Time of Day Toggle -->
+        <button id="btn-time" type="button" class="ls-chip" aria-label="Ganti waktu siang atau malam">
+          <span id="time-orb" class="ls-time-orb ls-orb-pagi" aria-hidden="true"></span>
+          <span id="time-label">Pagi</span>
+        </button>
+
+        <!-- Couple Title & Date -->
+        <div id="hud-title-box" class="ls-hud-center">
+          <span id="hud-couple" class="ls-hud-couple">Nadia &amp; Raka</span>
+          <span id="hud-date" class="ls-hud-date">14 · 02 · 27</span>
+        </div>
+
+        <!-- Music Toggle -->
+        <button id="btn-music" type="button" class="ls-chip ls-music-chip" aria-label="Putar atau hentikan musik">
+          <span id="music-eq" class="ls-eq ls-eq-off" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span id="music-label">Musik</span>
+        </button>
+      </div>
+
+      <!-- Mini-Map Landmark Progress Trail -->
+      <nav id="minimap-bar" class="ls-minimap" aria-label="Peta Perjalanan Undangan">
+        <button type="button" class="ls-map-node" data-stop="greeting" title="Sambutan">
+          <span class="ls-map-dot"></span>
+          <span class="ls-map-text">Sambutan</span>
+        </button>
+        <span class="ls-map-line" aria-hidden="true"></span>
+        <button type="button" class="ls-map-node" data-stop="story" title="Profil & Galeri">
+          <span class="ls-map-dot"></span>
+          <span class="ls-map-text">Profil &amp; Galeri</span>
+        </button>
+        <span class="ls-map-line" aria-hidden="true"></span>
+        <button type="button" class="ls-map-node" data-stop="rsvp" title="Acara & RSVP">
+          <span class="ls-map-dot"></span>
+          <span class="ls-map-text">Acara &amp; RSVP</span>
+        </button>
+        <span class="ls-map-line" aria-hidden="true"></span>
+        <button type="button" class="ls-map-node" data-stop="gift" title="Kado & Amplop">
+          <span class="ls-map-dot"></span>
+          <span class="ls-map-text">Kado</span>
+        </button>
+        <span class="ls-map-line" aria-hidden="true"></span>
+        <button type="button" class="ls-map-node" data-stop="couple" title="Mempelai & Ucapan">
+          <span class="ls-map-dot"></span>
+          <span class="ls-map-text">Mempelai</span>
+        </button>
+      </nav>
+
+      <!-- Floating Guest Wishes Bubbles (Visible near Gazebo) -->
+      <div id="floating-wishes" class="ls-floating-wishes ls-hidden" aria-live="polite"></div>
+
+      <!-- Contextual Landmark Action Pill -->
+      <div class="ls-action-wrap">
+        <button id="action-pill" type="button" class="ls-action-pill ls-hidden">
+          <span id="action-pill-text">Buka Undangan</span>
+        </button>
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <div class="ls-hud-bottom">
+        <button id="btn-prev" type="button" class="ls-circle-btn" aria-label="Berjalan mundur">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+
+        <div class="ls-bottom-center">
+          <button id="btn-switch-char" type="button" class="ls-chip ls-chip-light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Ganti Karakter</span>
+          </button>
+          <p class="ls-walk-hint">Scroll, geser, klik jalan, atau gunakan tombol panah</p>
+        </div>
+
+        <button id="btn-next" type="button" class="ls-circle-btn" aria-label="Berjalan maju">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 5. Parchment Landmark Modal Shell -->
+    <div id="modal-overlay" class="ls-overlay ls-hidden" role="dialog" aria-modal="true">
+      <div id="modal-shell" class="ls-modal-shell">
+        <button id="modal-close" type="button" class="ls-modal-close" aria-label="Tutup jendela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div id="modal-body" class="ls-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- 6. Fullscreen Photo Lightbox -->
+    <div id="lightbox" class="ls-lightbox ls-hidden" role="dialog" aria-modal="true" aria-label="Penampil Galeri Foto">
+      <button id="lb-close" type="button" class="ls-lb-close" aria-label="Tutup foto">&times;</button>
+      <button id="lb-prev" type="button" class="ls-lb-nav ls-lb-prev" aria-label="Foto sebelumnya">&#10094;</button>
+      <figure class="ls-lb-figure">
+        <img id="lb-img" src="" alt="" />
+        <figcaption id="lb-caption"></figcaption>
+      </figure>
+      <button id="lb-next" type="button" class="ls-lb-nav ls-lb-next" aria-label="Foto berikutnya">&#10095;</button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="ls-toast ls-hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="/templates/shared/jigsatech-bridge.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

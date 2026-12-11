@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="320" viewBox="0 0 180 320">
+  <defs>
+    <linearGradient id="womanSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8d8c1"/>
+      <stop offset="100%" stop-color="#e5b899"/>
+    </linearGradient>
+    <linearGradient id="womanDress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d78782"/>
+      <stop offset="60%" stop-color="#c46e6a"/>
+      <stop offset="100%" stop-color="#a85654"/>
+    </linearGradient>
+    <linearGradient id="womanCardigan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="100%" stop-color="#eadec8"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke="#3e2f23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Ponytail swinging back -->
+    <path d="M68 58 C52 64 46 86 55 106 C64 98 70 84 72 68 Z" fill="#3a2a21"/>
+    <!-- Ribbon bow -->
+    <path d="M68 58 L59 53 L60 63 Z M68 58 L75 53 L74 63 Z" fill="#7ba384"/>
+
+    <!-- Back arm -->
+    <path d="M98 118 L113 166 L102 170 L89 126 Z" fill="#e5d7c1"/>
+    <circle cx="109" cy="173" r="6" fill="#e5b899"/>
+
+    <!-- Back leg & flat shoe -->
+    <path d="M77 242 L65 292 L76 293 L89 242 Z" fill="url(#womanSkin)"/>
+    <path d="M62 290 L83 292 C85 297 82 301 75 301 L61 299 Z" fill="#6d4733"/>
+
+    <!-- Front leg & flat shoe -->
+    <path d="M92 242 L106 292 L117 290 L104 242 Z" fill="url(#womanSkin)"/>
+    <path d="M104 290 L127 291 C131 296 127 301 118 301 L103 299 Z" fill="#7d523c"/>
+
+    <!-- Flowy dusty-rose midi sundress skirt -->
+    <path d="M73 168 C62 204 54 238 56 254 C78 260 112 258 126 248 C119 224 110 194 103 168 Z" fill="url(#womanDress)"/>
+    <!-- Skirt pleats -->
+    <path d="M82 174 Q76 218 75 253 M94 174 Q97 216 104 251" fill="none" stroke="#9e4d4b" stroke-width="1.5"/>
+    <!-- Sage belt sash -->
+    <rect x="73" y="160" width="31" height="8" rx="2" fill="#6b967c"/>
+
+    <!-- Bodice & cream cardigan -->
+    <path d="M73 108 C73 99 103 99 104 110 L104 162 L73 162 Z" fill="url(#womanDress)"/>
+    <path d="M72 108 C72 100 94 100 96 109 L94 160 L72 160 Z" fill="url(#womanCardigan)"/>
+
+    <!-- Front arm -->
+    <path d="M81 115 L69 170 L81 173 L92 121 Z" fill="url(#womanCardigan)"/>
+    <circle cx="74" cy="176" r="6.2" fill="url(#womanSkin)"/>
+
+    <!-- Neck & side-profile Head facing right -->
+    <path d="M82 86 L82 103 L96 103 L96 86 Z" fill="url(#womanSkin)"/>
+    <path d="M70 64 C70 42 107 43 109 65 C111 71 115 74 111 78 C110 85 106 92 95 93 C80 93 70 81 70 64 Z" fill="url(#womanSkin)"/>
+    <path d="M79 67 C75 66 74 74 79 76" fill="url(#womanSkin)"/>
+    <!-- Hair -->
+    <path d="M68 68 C66 43 85 33 102 40 C111 45 113 56 109 62 C100 55 88 57 79 66 Z" fill="#3a2a21"/>
+    <!-- Eye & gentle smile -->
+    <circle cx="101" cy="66" r="2" fill="#3e2f23" stroke="none"/>
+    <path d="M97 59 Q102 57 106 59" fill="none" stroke="#3e2f23" stroke-width="1.5"/>
+    <path d="M101 81 Q106 84 109 80" fill="none" stroke="#3e2f23" stroke-width="1.5"/>
+    <ellipse cx="96" cy="74" rx="4.2" ry="2.2" fill="#ee8d7d" opacity="0.48" stroke="none"/>
+  </g>
+</svg>

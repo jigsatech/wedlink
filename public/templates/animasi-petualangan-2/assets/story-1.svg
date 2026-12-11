@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">
+  <defs>
+    <linearGradient id="st1Sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7ebf5"/>
+      <stop offset="55%" stop-color="#f7ecd9"/>
+      <stop offset="100%" stop-color="#fce1c4"/>
+    </linearGradient>
+    <radialGradient id="st1Sun" cx="76%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#fbd99b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fbd99b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="st1Hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#98b88d"/>
+      <stop offset="100%" stop-color="#698f65"/>
+    </linearGradient>
+    <linearGradient id="st1Wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c49363"/>
+      <stop offset="100%" stop-color="#8c5f39"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Watercolor sky & morning sunbeams -->
+  <rect width="480" height="600" fill="url(#st1Sky)"/>
+  <rect width="480" height="400" fill="url(#st1Sun)"/>
+  <polygon points="365,115 95,470 210,490" fill="#fff7d6" opacity="0.22"/>
+  <polygon points="365,115 240,490 360,480" fill="#fff7d6" opacity="0.18"/>
+
+  <!-- Distant botanical hills -->
+  <path d="M0 320 Q120 265 260 295 Q380 320 480 278 L480 600 L0 600 Z" fill="url(#st1Hill)"/>
+  <path d="M0 370 Q170 335 320 365 Q420 385 480 355 L480 600 L0 600 Z" fill="#7da36a"/>
+
+  <!-- Garden cafe pergola & hanging wisteria -->
+  <g stroke="#3e2f23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="44" y="96" width="18" height="360" fill="url(#st1Wood)"/>
+    <rect x="418" y="96" width="18" height="360" fill="url(#st1Wood)"/>
+    <rect x="24" y="84" width="432" height="22" rx="4" fill="#a8794d"/>
+    <!-- Hanging leafy vines -->
+    <path d="M64 106 Q110 142 156 110 Q210 145 270 112 Q340 148 416 108" fill="none" stroke="#5b8449" stroke-width="3.5"/>
+    <g fill="#a3c2e6">
+      <circle cx="88" cy="126" r="14"/><circle cx="104" cy="134" r="12" fill="#89aed9"/>
+      <circle cx="386" cy="126" r="15" fill="#d9a5df"/><circle cx="366" cy="136" r="12" fill="#c384cc"/>
+    </g>
+  </g>
+
+  <!-- Blooming hydrangea bush in foreground corners -->
+  <g stroke="#3e2f23" stroke-width="1.8">
+    <circle cx="62" cy="492" r="48" fill="#5e8750"/>
+    <circle cx="44" cy="466" r="22" fill="#9bc0e6"/>
+    <circle cx="78" cy="482" r="20" fill="#b7d4f2"/>
+    <circle cx="422" cy="495" r="52" fill="#5e8750"/>
+    <circle cx="410" cy="468" r="22" fill="#f3b2a5"/>
+    <circle cx="442" cy="484" r="19" fill="#f8d2c7"/>
+  </g>
+
+  <!-- Cozy garden terrace table & two teacups -->
+  <g stroke="#3e2f23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Couple chatting warmly behind table -->
+    <!-- Him (left) -->
+    <path d="M138 386 C138 336 168 326 196 326 C220 326 234 342 234 386 Z" fill="#efe6d5"/>
+    <ellipse cx="185" cy="296" rx="22" ry="26" fill="#f3cbb0"/>
+    <path d="M163 295 C161 264 184 256 202 264 C211 270 212 286 206 294 C196 280 176 280 163 295 Z" fill="#3a2a21"/>
+    <circle cx="194" cy="296" r="2" fill="#3e2f23" stroke="none"/>
+    <path d="M188 308 Q195 313 200 307" fill="none" stroke="#3e2f23" stroke-width="1.8"/>
+
+    <!-- Her (right) -->
+    <path d="M254 386 C256 342 272 328 296 328 C322 328 342 342 344 386 Z" fill="#d98c87"/>
+    <ellipse cx="298" cy="298" rx="21" ry="25" fill="#f5d0b6"/>
+    <path d="M277 296 C276 265 298 259 316 268 C323 276 324 294 318 302 C309 286 289 284 277 296 Z" fill="#3a2a21"/>
+    <circle cx="288" cy="298" r="2" fill="#3e2f23" stroke="none"/>
+    <path d="M282 310 Q288 315 294 309" fill="none" stroke="#3e2f23" stroke-width="1.8"/>
+
+    <!-- Terrace table -->
+    <rect x="234" y="410" width="12" height="120" fill="#6f4d32"/>
+    <ellipse cx="240" cy="404" rx="108" ry="24" fill="#fdf6ea"/>
+    <path d="M132 404 C132 426 348 426 348 404 L348 416 C348 438 132 438 132 416 Z" fill="#dfd0b8"/>
+
+    <!-- Two porcelain teacups & vase -->
+    <path d="M184 390 L204 390 L200 404 L188 404 Z" fill="#fffaf2"/>
+    <path d="M276 390 L296 390 L292 404 L280 404 Z" fill="#fffaf2"/>
+    <path d="M192 382 Q196 372 191 364 M284 382 Q288 372 283 364" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.75"/>
+    <path d="M232 378 L248 378 L245 403 L235 403 Z" fill="#8bb0a1"/>
+    <circle cx="236" cy="370" r="6" fill="#f4b1a3"/>
+    <circle cx="245" cy="368" r="6" fill="#fbe2c4"/>
+  </g>
+</svg>

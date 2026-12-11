@@ -1,0 +1,126 @@
+/* ============================================================================
+   Rumah Bapang Betawi (Ondel-Ondel Kertas) - GPU Compositor Micro-Animations
+   ============================================================================ */
+
+/* Sprite 2-frame bertumpuk via step-end + negative delay */
+.bt-fr:not(.bt-fr0) {
+  opacity: 0;
+}
+
+@keyframes bt-f2 {
+  0% { opacity: 1; }
+  50.000% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.bt-fr-walk-0 {
+  animation: bt-f2 0.7s step-end infinite;
+  animation-delay: 0s;
+}
+
+.bt-fr-walk-1 {
+  animation: bt-f2 0.7s step-end infinite;
+  animation-delay: -0.35s;
+}
+
+.bt-fr-bow-0 {
+  animation: bt-f2 4.6s step-end infinite;
+  animation-delay: 0s;
+}
+
+.bt-fr-bow-1 {
+  animation: bt-f2 4.6s step-end infinite;
+  animation-delay: -2.3s;
+}
+
+/* Langkah halus iring-iringan Palang Pintu / Roti Buaya */
+@keyframes bt-langkah {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-0.5deg); }
+  75% { transform: translateY(-5px) rotate(0.5deg); }
+}
+
+.bt-langkah {
+  animation: bt-langkah 0.7s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Ayunan Kembang Kelapa (Manggar) & untaian melati */
+@keyframes bt-ayun-atas {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+.bt-ayun-atas svg,
+.bt-ayun-atas img {
+  animation: bt-ayun-atas 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform-origin: 50% 0%;
+}
+
+.bt-ayun-b svg,
+.bt-ayun-b img {
+  animation-duration: 6.1s;
+  animation-delay: -2.1s;
+}
+
+/* Napas halus pasangan pengantin Betawi */
+@keyframes bt-napas {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+.bt-napas svg,
+.bt-napas img {
+  animation: bt-napas 4.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Kepak sayap Elang Bondol */
+@keyframes bt-kepak {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.78); }
+}
+
+.bt-kepak svg,
+.bt-kepak img {
+  animation: bt-kepak 0.55s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+/* Kabut teks ramah GPU memakai gradient currentColor (tanpa mask-image) */
+.bt-kabut {
+  color: var(--bt-bg);
+  background: radial-gradient(ellipse 64% 60% at 50% 50%, currentColor 0%, currentColor 58%, transparent 100%) !important;
+}
+
+.bt-kabut-bawah {
+  color: var(--bt-bg);
+  background: linear-gradient(to bottom, transparent 0%, currentColor 32%, currentColor 100%) !important;
+}
+
+.bt-kabut-atas {
+  color: var(--bt-bg);
+  background: linear-gradient(to bottom, currentColor 0%, currentColor 55%, transparent 100%) !important;
+}
+
+/* Titik poros zoom 2.5D */
+.bt-asal-50-75 { transform-origin: 50% 75% !important; }
+.bt-asal-50-100 { transform-origin: 50% 100% !important; }
+.bt-asal-50-55 { transform-origin: 50% 55% !important; }
+.bt-asal-50-90 { transform-origin: 50% 90% !important; }
+.bt-asal-0-60 { transform-origin: 0% 60% !important; }
+.bt-asal-100-60 { transform-origin: 100% 60% !important; }
+.bt-asal-50-50 { transform-origin: 50% 50% !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-fr,
+  .bt-langkah,
+  .bt-ayun-atas svg,
+  .bt-ayun-atas img,
+  .bt-napas svg,
+  .bt-napas img,
+  .bt-kepak svg,
+  .bt-kepak img {
+    animation: none !important;
+  }
+}

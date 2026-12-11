@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="310" viewBox="0 0 380 310">
+  <defs>
+    <linearGradient id="cartWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c99968"/>
+      <stop offset="100%" stop-color="#96683f"/>
+    </linearGradient>
+    <linearGradient id="boxPeach" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbe4d5"/>
+      <stop offset="100%" stop-color="#ebbfa7"/>
+    </linearGradient>
+    <linearGradient id="boxSage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfece1"/>
+      <stop offset="100%" stop-color="#b4cfb9"/>
+    </linearGradient>
+    <linearGradient id="boxCream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8eb"/>
+      <stop offset="100%" stop-color="#ecdcc0"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7c2"/>
+      <stop offset="65%" stop-color="#f7c865"/>
+      <stop offset="100%" stop-color="#df9339"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="192" cy="288" rx="142" ry="13" fill="#3e2f23" opacity="0.16"/>
+
+  <g stroke="#3e2f23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Hanging lantern arm on right -->
+    <path d="M294 205 L294 92 Q294 74 316 74 L334 74" fill="none" stroke="#5c422c" stroke-width="4.5"/>
+    <!-- Warm hanging paper lantern -->
+    <line x1="330" y1="74" x2="330" y2="94" stroke="#3e2f23" stroke-width="1.8"/>
+    <ellipse cx="330" cy="116" rx="18" ry="22" fill="url(#lanternGlow)"/>
+    <path d="M313 110 Q330 114 347 110 M313 122 Q330 126 347 122" fill="none" stroke="#c77e2a" stroke-width="1.4"/>
+    <rect x="321" y="92" width="18" height="5" rx="2" fill="#4f3727"/>
+    <rect x="322" y="136" width="16" height="5" rx="2" fill="#4f3727"/>
+
+    <!-- Flower basket on back left -->
+    <path d="M74 185 L138 185 L130 222 L82 222 Z" fill="#c79b68"/>
+    <g fill="#f4b1a3">
+      <circle cx="84" cy="176" r="10"/>
+      <circle cx="102" cy="168" r="11" fill="#e57898"/>
+      <circle cx="120" cy="174" r="10" fill="#f7cfa0"/>
+      <circle cx="94" cy="182" r="9" fill="#d3a4df"/>
+      <circle cx="112" cy="182" r="9"/>
+    </g>
+    <g fill="#7ba469">
+      <ellipse cx="75" cy="180" rx="7" ry="4" transform="rotate(-25 75 180)"/>
+      <ellipse cx="131" cy="180" rx="7" ry="4" transform="rotate(25 131 180)"/>
+    </g>
+
+    <!-- Stacked Pastel Gift Boxes -->
+    <!-- Large Sage gift box -->
+    <rect x="136" y="156" width="76" height="64" rx="4" fill="url(#boxSage)"/>
+    <rect x="132" y="148" width="84" height="13" rx="3" fill="#e8f3ea"/>
+    <rect x="167" y="148" width="14" height="72" fill="#c8644b"/>
+    <path d="M174 148 C158 133 148 144 166 148 C182 144 190 133 174 148 Z" fill="#d9755c"/>
+
+    <!-- Peach gift box on top -->
+    <rect x="148" y="98" width="56" height="50" rx="4" fill="url(#boxPeach)"/>
+    <rect x="144" y="91" width="64" height="12" rx="3" fill="#fff0e6"/>
+    <rect x="170" y="91" width="12" height="57" fill="#4a7c6f"/>
+    <path d="M176 91 C162 76 154 87 170 91 C184 87 192 76 176 91 Z" fill="#5b9183"/>
+
+    <!-- Cream gift box on right -->
+    <rect x="218" y="168" width="66" height="52" rx="4" fill="url(#boxCream)"/>
+    <rect x="214" y="160" width="74" height="12" rx="3" fill="#fffcf5"/>
+    <rect x="245" y="160" width="12" height="60" fill="#d4a04a"/>
+    <path d="M251 160 C237 146 229 156 245 160 C259 156 267 146 251 160 Z" fill="#e2b45e"/>
+
+    <!-- Cart handle on left -->
+    <path d="M84 218 L44 190 Q34 184 30 192" fill="none" stroke="#855a36" stroke-width="6"/>
+    <circle cx="30" cy="192" r="5" fill="#c99968"/>
+
+    <!-- Cart wooden bed & side rails -->
+    <rect x="78" y="216" width="224" height="24" rx="5" fill="url(#cartWood)"/>
+    <rect x="86" y="198" width="208" height="18" rx="3" fill="#b48454"/>
+    <line x1="122" y1="198" x2="122" y2="216"/>
+    <line x1="164" y1="198" x2="164" y2="216"/>
+    <line x1="208" y1="198" x2="208" y2="216"/>
+    <line x1="252" y1="198" x2="252" y2="216"/>
+
+    <!-- Support legs -->
+    <path d="M266 240 L274 282 L286 282 L278 240 Z" fill="#7d5432"/>
+
+    <!-- Spoked wooden wheels -->
+    <g transform="translate(132, 248)">
+      <circle cx="0" cy="0" r="36" fill="none" stroke="#6f4828" stroke-width="8"/>
+      <circle cx="0" cy="0" r="31" fill="none" stroke="#c39260" stroke-width="3"/>
+      <line x1="-30" y1="0" x2="30" y2="0" stroke="#8f623c" stroke-width="3"/>
+      <line x1="0" y1="-30" x2="0" y2="30" stroke="#8f623c" stroke-width="3"/>
+      <line x1="-21" y1="-21" x2="21" y2="21" stroke="#8f623c" stroke-width="3"/>
+      <line x1="-21" y1="21" x2="21" y2="-21" stroke="#8f623c" stroke-width="3"/>
+      <circle cx="0" cy="0" r="8" fill="#5e3d23"/>
+    </g>
+    <g transform="translate(248, 254)">
+      <circle cx="0" cy="0" r="28" fill="none" stroke="#6f4828" stroke-width="7"/>
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#c39260" stroke-width="2.5"/>
+      <line x1="-23" y1="0" x2="23" y2="0" stroke="#8f623c" stroke-width="2.5"/>
+      <line x1="0" y1="-23" x2="0" y2="23" stroke="#8f623c" stroke-width="2.5"/>
+      <line x1="-16" y1="-16" x2="16" y2="16" stroke="#8f623c" stroke-width="2.5"/>
+      <line x1="-16" y1="16" x2="16" y2="-16" stroke="#8f623c" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="6.5" fill="#5e3d23"/>
+    </g>
+  </g>
+</svg>

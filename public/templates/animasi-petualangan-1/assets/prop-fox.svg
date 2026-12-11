@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="180" viewBox="0 0 260 180">
+  <defs>
+    <radialGradient id="foxFur" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f29b59"/>
+      <stop offset="55%" stop-color="#df773d"/>
+      <stop offset="100%" stop-color="#b85328"/>
+    </radialGradient>
+    <linearGradient id="foxCream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8ec"/>
+      <stop offset="100%" stop-color="#e8d3b3"/>
+    </linearGradient>
+    <linearGradient id="mushCap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e87a64"/>
+      <stop offset="100%" stop-color="#bc4f3e"/>
+    </linearGradient>
+    <linearGradient id="cloverGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8eb871"/>
+      <stop offset="100%" stop-color="#5a8448"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="132" cy="158" rx="94" ry="12" fill="#3e2f23" opacity="0.16"/>
+
+  <!-- Clover & grass tuft behind -->
+  <g stroke="#3e2f23" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 152 Q30 132 22 126 M42 152 Q40 130 48 122 M46 152 Q56 136 64 134" fill="none" stroke="#5b8247" stroke-width="2.2"/>
+    <circle cx="28" cy="144" r="7" fill="url(#cloverGrad)"/>
+    <circle cx="37" cy="140" r="6.5" fill="url(#cloverGrad)"/>
+    <circle cx="35" cy="149" r="6" fill="url(#cloverGrad)"/>
+  </g>
+
+  <!-- Curled sleeping fox body -->
+  <g stroke="#3e2f23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Body curl -->
+    <path d="M62 146 C48 134 52 104 82 95 C114 85 152 94 166 116 C177 132 170 150 144 154 C112 159 76 156 62 146 Z" fill="url(#foxFur)"/>
+    <!-- Back fur texture strokes -->
+    <path d="M92 106 Q112 102 132 109" fill="none" stroke="#b64e24" stroke-width="1.6" opacity="0.6"/>
+    <path d="M84 118 Q106 114 124 120" fill="none" stroke="#f7b77e" stroke-width="1.6" opacity="0.65"/>
+
+    <!-- Fluffy tail wrapped around front -->
+    <path d="M150 118 C178 112 195 129 182 145 C168 160 130 160 112 152 C102 147 104 136 118 135 C135 133 144 126 150 118 Z" fill="url(#foxFur)"/>
+    <!-- White fluffy tail tip -->
+    <path d="M114 136 C103 137 101 149 114 153 C122 156 131 155 136 150 C127 146 125 137 114 136 Z" fill="url(#foxCream)"/>
+
+    <!-- Paws tucked -->
+    <ellipse cx="94" cy="148" rx="11" ry="6" fill="#4f3b31"/>
+    <ellipse cx="110" cy="149" rx="9" ry="5.5" fill="#4f3b31"/>
+
+    <!-- Head resting on tail/paws -->
+    <path d="M60 124 C54 108 66 92 86 92 C106 92 120 105 117 123 C115 136 99 144 84 143 C69 142 63 134 60 124 Z" fill="url(#foxFur)"/>
+    <!-- Cream cheeks -->
+    <path d="M61 124 C67 121 76 124 83 133 C92 126 105 123 116 125 C112 138 98 144 84 143 C69 142 63 134 61 124 Z" fill="url(#foxCream)"/>
+
+    <!-- Ears -->
+    <path d="M66 103 L58 76 L80 93 Z" fill="url(#foxFur)"/>
+    <path d="M66 99 L62 83 L75 94 Z" fill="#f3d2be"/>
+    <path d="M98 94 L112 73 L114 103 Z" fill="url(#foxFur)"/>
+    <path d="M102 94 L109 80 L110 98 Z" fill="#f3d2be"/>
+
+    <!-- Closed peaceful eyes & tiny nose -->
+    <path d="M68 118 Q74 123 80 119" fill="none" stroke="#3e2f23" stroke-width="2"/>
+    <path d="M93 120 Q99 124 105 119" fill="none" stroke="#3e2f23" stroke-width="2"/>
+    <ellipse cx="83" cy="137" rx="4.2" ry="3" fill="#3a2920"/>
+    <!-- Rosy cheek -->
+    <ellipse cx="70" cy="127" rx="5" ry="3" fill="#ee8d7d" opacity="0.45" stroke="none"/>
+    <ellipse cx="102" cy="128" rx="5" ry="3" fill="#ee8d7d" opacity="0.45" stroke="none"/>
+  </g>
+
+  <!-- Storybook spotted mushrooms cluster on right -->
+  <g stroke="#3e2f23" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Large mushroom -->
+    <path d="M202 155 Q204 134 205 122 L216 122 Q217 134 220 155 Z" fill="#f6ead7"/>
+    <path d="M188 124 C188 104 233 104 233 124 C224 128 197 128 188 124 Z" fill="url(#mushCap)"/>
+    <circle cx="201" cy="115" r="3" fill="#fdf6ea" stroke="none"/>
+    <circle cx="216" cy="112" r="2.5" fill="#fdf6ea" stroke="none"/>
+    <circle cx="224" cy="119" r="2" fill="#fdf6ea" stroke="none"/>
+
+    <!-- Small mushroom -->
+    <path d="M229 156 Q230 143 231 137 L238 137 Q239 143 240 156 Z" fill="#f6ead7"/>
+    <path d="M221 138 C221 126 248 126 248 138 C242 141 227 141 221 138 Z" fill="url(#mushCap)"/>
+    <circle cx="232" cy="133" r="2" fill="#fdf6ea" stroke="none"/>
+    <circle cx="240" cy="135" r="1.6" fill="#fdf6ea" stroke="none"/>
+  </g>
+
+  <!-- Front grass blades -->
+  <path d="M180 157 Q184 143 189 138 M188 158 Q192 146 196 144 M242 158 Q248 144 254 141" fill="none" stroke="#4f7742" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

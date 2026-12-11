@@ -1,0 +1,131 @@
+/* ============================================================================
+   Lentera Senja Kyoto (Sakura Kertas) - GPU Compositor Micro-Animations
+   Semua animasi di sini memakai transform & opacity agar berjalan di compositor
+   thread tanpa memicu layout/paint ulang tiap bingkai.
+   ============================================================================ */
+
+/* Sprite 2-frame bertumpuk (pola identik jk-fr pada Joglo Kertas):
+   frame 0 tampil saat diam; saat aktif, frame 0 & 1 bergantian via step-end */
+.sk-fr:not(.sk-fr0) {
+  opacity: 0;
+}
+
+@keyframes sk-f2 {
+  0% { opacity: 1; }
+  50.000% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.sk-fr-walk-0 {
+  animation: sk-f2 0.7s step-end infinite;
+  animation-delay: 0s;
+}
+
+.sk-fr-walk-1 {
+  animation: sk-f2 0.7s step-end infinite;
+  animation-delay: -0.35s;
+}
+
+.sk-fr-bow-0 {
+  animation: sk-f2 4.6s step-end infinite;
+  animation-delay: 0s;
+}
+
+.sk-fr-bow-1 {
+  animation: sk-f2 4.6s step-end infinite;
+  animation-delay: -2.3s;
+}
+
+/* Langkah berjalan halus seirama sprite 2-frame (0.7s) berporos di kaki */
+@keyframes sk-langkah {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-0.5deg); }
+  75% { transform: translateY(-5px) rotate(0.5deg); }
+}
+
+.sk-langkah {
+  animation: sk-langkah 0.7s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Ayunan gantung berporos di atas (lentera chochin, untaian bunga sakura) */
+@keyframes sk-ayun-atas {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+.sk-ayun-atas svg,
+.sk-ayun-atas img {
+  animation: sk-ayun-atas 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform-origin: 50% 0%;
+}
+
+.sk-ayun-b svg,
+.sk-ayun-b img {
+  animation-duration: 6.1s;
+  animation-delay: -2.1s;
+}
+
+/* Napas halus pasangan menyambut (berporos di kaki) */
+@keyframes sk-napas {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+.sk-napas svg,
+.sk-napas img {
+  animation: sk-napas 4.2s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Kepakan sayap bangau (tsuru): cukup 1 aset yang dimampatkan vertikal */
+@keyframes sk-kepak {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.78); }
+}
+
+.sk-kepak svg,
+.sk-kepak img {
+  animation: sk-kepak 0.55s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+/* Kabut kertas di balik teks: pakai GRADASI (currentColor), BUKAN mask-image,
+   supaya tidak memicu repaint di tiap frame saat digabungkan dengan opacity/scale */
+.sk-kabut {
+  color: var(--sk-bg);
+  background: radial-gradient(ellipse 64% 60% at 50% 50%, currentColor 0%, currentColor 58%, transparent 100%) !important;
+}
+
+.sk-kabut-bawah {
+  color: var(--sk-bg);
+  background: linear-gradient(to bottom, transparent 0%, currentColor 32%, currentColor 100%) !important;
+}
+
+.sk-kabut-atas {
+  color: var(--sk-bg);
+  background: linear-gradient(to bottom, currentColor 0%, currentColor 55%, transparent 100%) !important;
+}
+
+/* Utilitas titik poros zoom 2.5D agar kamera terasa menembus gerbang/bingkai */
+.sk-asal-50-75 { transform-origin: 50% 75% !important; }
+.sk-asal-50-100 { transform-origin: 50% 100% !important; }
+.sk-asal-50-55 { transform-origin: 50% 55% !important; }
+.sk-asal-50-90 { transform-origin: 50% 90% !important; }
+.sk-asal-0-60 { transform-origin: 0% 60% !important; }
+.sk-asal-100-60 { transform-origin: 100% 60% !important; }
+.sk-asal-50-50 { transform-origin: 50% 50% !important; }
+
+/* Aksesibilitas: matikan animasi berulang bila pengguna memilih reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .sk-fr,
+  .sk-langkah,
+  .sk-ayun-atas svg,
+  .sk-ayun-atas img,
+  .sk-napas svg,
+  .sk-napas img,
+  .sk-kepak svg,
+  .sk-kepak img {
+    animation: none !important;
+  }
+}

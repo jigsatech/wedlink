@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="avUsherBg" cx="50%" cy="45%" r="52%">
+      <stop offset="0%" stop-color="#f7efe1"/>
+      <stop offset="100%" stop-color="#e5d7be"/>
+    </radialGradient>
+    <linearGradient id="avUsherSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7d5bc"/>
+      <stop offset="100%" stop-color="#e3b695"/>
+    </linearGradient>
+    <linearGradient id="avUsherVest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b967c"/>
+      <stop offset="100%" stop-color="#486e58"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft circular frame backdrop -->
+  <circle cx="120" cy="126" r="102" fill="url(#avUsherBg)" stroke="#3e2f23" stroke-width="2.2"/>
+
+  <!-- Botanical sprigs -->
+  <g stroke="#3e2f23" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="#7ba384">
+    <ellipse cx="38" cy="112" rx="10" ry="5" transform="rotate(-35 38 112)"/>
+    <ellipse cx="30" cy="130" rx="9" ry="4.5" transform="rotate(-10 30 130)"/>
+    <ellipse cx="202" cy="112" rx="10" ry="5" transform="rotate(35 202 112)"/>
+    <ellipse cx="210" cy="130" rx="9" ry="4.5" transform="rotate(10 210 130)"/>
+  </g>
+
+  <g stroke="#3e2f23" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shoulders & shirt -->
+    <path d="M52 214 C56 170 86 156 120 156 C154 156 184 170 188 214 Z" fill="#fffaf0"/>
+    <!-- Sage Vest -->
+    <path d="M68 214 L76 162 L104 158 L120 202 L136 158 L164 162 L172 214 Z" fill="url(#avUsherVest)"/>
+    <!-- Bow tie -->
+    <path d="M120 164 L106 156 L106 171 Z M120 164 L134 156 L134 171 Z" fill="#c8644b"/>
+    <circle cx="120" cy="164" r="4" fill="#b4533c"/>
+
+    <!-- Neck & Head -->
+    <rect x="109" y="132" width="22" height="24" rx="8" fill="url(#avUsherSkin)"/>
+    <path d="M84 94 C84 56 156 56 156 96 C156 129 140 146 120 146 C100 146 84 129 84 94 Z" fill="url(#avUsherSkin)"/>
+    <path d="M84 98 C77 96 77 110 85 112" fill="url(#avUsherSkin)"/>
+    <path d="M156 98 C163 96 163 110 155 112" fill="url(#avUsherSkin)"/>
+
+    <!-- Hair -->
+    <path d="M82 95 C79 52 112 38 142 46 C160 52 164 78 158 95 C151 78 139 71 122 71 C104 71 91 79 82 95 Z" fill="#3a2b22"/>
+
+    <!-- Glasses & warm smile -->
+    <circle cx="105" cy="100" r="11" fill="#ffffff" fill-opacity="0.28" stroke="#3e2f23" stroke-width="2"/>
+    <circle cx="135" cy="100" r="11" fill="#ffffff" fill-opacity="0.28" stroke="#3e2f23" stroke-width="2"/>
+    <line x1="116" y1="100" x2="124" y2="100" stroke="#3e2f23" stroke-width="2"/>
+    <circle cx="105" cy="100" r="2.8" fill="#3e2f23" stroke="none"/>
+    <circle cx="135" cy="100" r="2.8" fill="#3e2f23" stroke="none"/>
+    <path d="M97 86 Q105 82 113 85" fill="none" stroke="#3e2f23" stroke-width="1.8"/>
+    <path d="M127 85 Q135 82 143 86" fill="none" stroke="#3e2f23" stroke-width="1.8"/>
+    <path d="M108 122 Q120 132 132 122" fill="none" stroke="#3e2f23" stroke-width="2.2"/>
+    <ellipse cx="95" cy="113" rx="6" ry="3.2" fill="#e88c7d" opacity="0.45" stroke="none"/>
+    <ellipse cx="145" cy="113" rx="6" ry="3.2" fill="#e88c7d" opacity="0.45" stroke="none"/>
+  </g>
+</svg>

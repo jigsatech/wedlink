@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="320" viewBox="0 0 180 320">
+  <defs>
+    <linearGradient id="manSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7d5bc"/>
+      <stop offset="100%" stop-color="#e3b695"/>
+    </linearGradient>
+    <linearGradient id="manShirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="100%" stop-color="#eadec7"/>
+    </linearGradient>
+    <linearGradient id="manPants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#768568"/>
+      <stop offset="100%" stop-color="#536148"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke="#3e2f23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Back arm (right side slightly forward) -->
+    <path d="M98 118 L116 168 L104 172 L88 128 Z" fill="#e5d7be"/>
+    <circle cx="111" cy="175" r="6.5" fill="#e3b695"/>
+
+    <!-- Back leg (trailing left) -->
+    <path d="M78 185 L58 290 L76 293 L94 192 Z" fill="#4f5c44"/>
+    <!-- Back shoe -->
+    <path d="M56 289 L84 292 C88 296 86 303 78 304 L54 301 Z" fill="#5e3d29"/>
+
+    <!-- Front leg (stepping forward right) -->
+    <path d="M84 185 L108 292 L126 289 L105 184 Z" fill="url(#manPants)"/>
+    <!-- Front shoe -->
+    <path d="M107 291 L136 292 C142 296 139 304 128 304 L106 302 Z" fill="#704931"/>
+
+    <!-- Torso (cream linen button-up shirt) -->
+    <path d="M72 108 C72 98 106 98 108 110 L108 188 L73 188 Z" fill="url(#manShirt)"/>
+    <!-- Collar & pocket -->
+    <path d="M92 102 L106 112 L94 118 Z" fill="#f2e7d3"/>
+    <rect x="74" y="182" width="35" height="7" rx="2" fill="#5a3b28"/>
+    <rect x="96" y="182" width="7" height="7" rx="1" fill="#d4a04a"/>
+
+    <!-- Front arm (swinging gently) -->
+    <path d="M80 116 L66 174 L79 177 L93 122 Z" fill="url(#manShirt)"/>
+    <circle cx="72" cy="180" r="7" fill="url(#manSkin)"/>
+
+    <!-- Neck & side-profile Head facing right -->
+    <path d="M82 86 L82 104 L98 104 L98 86 Z" fill="url(#manSkin)"/>
+    <path d="M70 64 C70 41 109 42 111 66 C113 72 117 75 113 79 C112 86 108 93 96 94 C80 94 70 82 70 64 Z" fill="url(#manSkin)"/>
+    <!-- Ear -->
+    <path d="M79 67 C74 66 73 75 79 77" fill="url(#manSkin)"/>
+    <!-- Hair -->
+    <path d="M68 68 C65 44 84 32 102 38 C113 42 116 54 112 62 C104 56 92 55 83 62 C78 65 74 71 68 68 Z" fill="#372820"/>
+    <!-- Eye & friendly smile -->
+    <circle cx="102" cy="66" r="2" fill="#3e2f23" stroke="none"/>
+    <path d="M98 59 Q103 57 107 59" fill="none" stroke="#3e2f23" stroke-width="1.6"/>
+    <path d="M103 82 Q108 84 111 81" fill="none" stroke="#3e2f23" stroke-width="1.5"/>
+    <ellipse cx="97" cy="74" rx="4" ry="2.2" fill="#ea9080" opacity="0.4" stroke="none"/>
+  </g>
+</svg>
