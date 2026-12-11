@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { db } from './index.ts';
 import {
   galleryImages,
@@ -486,10 +486,14 @@ async function runSeed(): Promise<void> {
     }
   }
 
-  // 3. Seed Showcase Demo Account & 3 Published Showcase Invitations (1 per theme)
-  const showcaseEmail = 'showcase@seremoni.id';
+  // 3. Seed Showcase Demo Account & 12 Published Showcase Invitations (1 per theme)
+  const showcaseEmail = 'showcase@jigsatech.id';
   let showcaseProfile = (
-    await db.select().from(profiles).where(eq(profiles.email, showcaseEmail)).limit(1)
+    await db
+      .select()
+      .from(profiles)
+      .where(inArray(profiles.email, [showcaseEmail, 'showcase@seremoni.id']))
+      .limit(1)
   )[0];
 
   if (!showcaseProfile) {
@@ -510,7 +514,11 @@ async function runSeed(): Promise<void> {
 
   if (!showcaseProfile) {
     showcaseProfile = (
-      await db.select().from(profiles).where(eq(profiles.email, showcaseEmail)).limit(1)
+      await db
+        .select()
+        .from(profiles)
+        .where(inArray(profiles.email, [showcaseEmail, 'showcase@seremoni.id']))
+        .limit(1)
     )[0];
   }
 

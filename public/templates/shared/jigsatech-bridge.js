@@ -875,9 +875,82 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', installLiveModalEnhancer);
-  } else {
+  function hydrateCustomZipTemplate() {
+    var inv = getCachedInvitation();
+    function applyData(data) {
+      if (!data) return;
+      var couple = data.coupleData || {};
+      var groom = couple.groom || {};
+      var bride = couple.bride || {};
+      var guest = guestParam || 'Tamu Kehormatan';
+
+      global.JIGSA_DATA = {
+        slug: slug,
+        guestName: guest,
+        invitation: data,
+        submitRsvp: postRsvpToServer,
+      };
+
+      var map = {
+        'guest-name': guest,
+        'groom-nickname': groom.nickname || '',
+        'groom-fullname': groom.fullName || '',
+        'bride-nickname': bride.nickname || '',
+        'bride-fullname': bride.fullName || '',
+        'couple-names':
+          groom.nickname && bride.nickname ? groom.nickname + ' & ' + bride.nickname : '',
+        'wedding-date': couple.weddingDateLabel || '',
+        city: couple.city || '',
+        quote: couple.openingQuote || '',
+        'quote-source': couple.quoteSource || '',
+      };
+
+      Object.keys(map).forEach(function (key) {
+        if (!map[key]) return;
+        var nodes = document.querySelectorAll('[data-jigsatech="' + key + '"]');
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].textContent = map[key];
+        }
+      });
+
+      if (guestParam) {
+        var guestNodes = document.querySelectorAll('[data-guest-name], .guest-name-display');
+        for (var g = 0; g < guestNodes.length; g++) {
+          guestNodes[g].textContent = guestParam;
+        }
+      }
+
+      try {
+        global.dispatchEvent(
+          new CustomEvent('jigsatech:ready', { detail: global.JIGSA_DATA })
+        );
+      } catch (_e) {
+        // Ignore CustomEvent error on older browsers
+      }
+    }
+
+    if (inv) {
+      applyData(inv);
+    } else if (slug) {
+      fetch('/api/public/invitations/' + encodeURIComponent(slug))
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (payload) {
+          if (payload && payload.invitation) applyData(payload.invitation);
+        })
+        .catch(function () {});
+    }
+  }
+
+  function bootAll() {
     installLiveModalEnhancer();
+    hydrateCustomZipTemplate();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAll);
+  } else {
+    bootAll();
   }
 })(window);

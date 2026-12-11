@@ -456,9 +456,9 @@ export default function ClientDashboard() {
           {/* 1. BERANDA (OVERVIEW) */}
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <div className="bg-white border border-neutral-200 rounded-md p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div className="bg-white border border-neutral-200 rounded-md p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5">
                 <div className="space-y-1.5 min-w-0">
-                  <div className="flex items-center gap-2 text-xs text-neutral-500">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500">
                     <span>Status Undangan</span>
                     <span aria-hidden="true">·</span>
                     <span
@@ -611,7 +611,7 @@ export default function ClientDashboard() {
           {/* 2. DATA MEMPELAI & ACARA */}
           {activeTab === 'couple' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                   <h1 className="text-lg font-semibold text-neutral-900">Data Mempelai &amp; Acara</h1>
                   <p className="text-xs text-neutral-500">
@@ -622,7 +622,7 @@ export default function ClientDashboard() {
                   type="button"
                   disabled={saving}
                   onClick={() => saveInvitation()}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-neutral-900 text-white rounded-md hover:bg-neutral-800 disabled:opacity-60"
+                  className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-neutral-900 text-white rounded-md hover:bg-neutral-800 disabled:opacity-60 whitespace-nowrap"
                 >
                   <Save className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>{saving ? 'Menyimpan...' : 'Simpan Perubahan'}</span>
@@ -968,7 +968,7 @@ export default function ClientDashboard() {
           {/* 3. TAMPILAN & TEMA */}
           {activeTab === 'theme' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                   <h1 className="text-lg font-semibold text-neutral-900">Tampilan &amp; Tema</h1>
                   <p className="text-xs text-neutral-500">
@@ -979,7 +979,7 @@ export default function ClientDashboard() {
                   type="button"
                   disabled={saving}
                   onClick={() => saveInvitation()}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-neutral-900 text-white rounded-md hover:bg-neutral-800 disabled:opacity-60"
+                  className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-neutral-900 text-white rounded-md hover:bg-neutral-800 disabled:opacity-60 whitespace-nowrap"
                 >
                   <Save className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span>{saving ? 'Menyimpan...' : 'Simpan Tampilan'}</span>
@@ -1036,7 +1036,7 @@ export default function ClientDashboard() {
                   <div className="space-y-1.5">
                     <label className="text-xs text-neutral-600">Slug Undangan</label>
                     <div className="flex items-center border border-neutral-200 rounded-md overflow-hidden">
-                      <span className="px-3 py-2 text-xs text-neutral-500 bg-neutral-50 border-r border-neutral-200 truncate max-w-[180px]">
+                      <span className="px-2.5 sm:px-3 py-2 text-xs text-neutral-500 bg-neutral-50 border-r border-neutral-200 truncate max-w-[110px] sm:max-w-[180px]">
                         {origin}/
                       </span>
                       <input
@@ -1144,7 +1144,7 @@ export default function ClientDashboard() {
           {/* 4. GALERI, LOVE STORY & MUSIK */}
           {activeTab === 'media' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                   <h1 className="text-lg font-semibold text-neutral-900">
                     Galeri, Love Story &amp; Musik
@@ -1322,15 +1322,15 @@ export default function ClientDashboard() {
               </div>
 
               {/* Background Music */}
-              <div className="bg-white border border-neutral-200 rounded-md p-6 space-y-4">
-                <div className="flex items-center justify-between gap-4">
+              <div className="bg-white border border-neutral-200 rounded-md p-4 sm:p-6 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                   <div>
                     <h2 className="text-sm font-semibold text-neutral-900">Musik Latar Undangan</h2>
                     <p className="text-xs text-neutral-500">
                       Pilih instrumen bawaan yang ringan atau unggah berkas MP3 pilihan Anda.
                     </p>
                   </div>
-                  <label className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium border border-neutral-200 rounded-md cursor-pointer hover:border-neutral-400 whitespace-nowrap">
+                  <label className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium border border-neutral-200 rounded-md cursor-pointer hover:border-neutral-400 whitespace-nowrap">
                     <Music className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>{uploadingKey === 'music' ? 'Mengunggah...' : 'Unggah MP3'}</span>
                     <input
@@ -1381,7 +1381,7 @@ export default function ClientDashboard() {
           {/* 5. AMPLOP DIGITAL (KADO) */}
           {activeTab === 'gifts' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                   <h1 className="text-lg font-semibold text-neutral-900">Amplop Digital &amp; Kado</h1>
                   <p className="text-xs text-neutral-500">
@@ -1700,11 +1700,11 @@ export default function ClientDashboard() {
               )}
 
               {/* WhatsApp Message Template Editor */}
-              <div className="bg-white border border-neutral-200 rounded-md p-5 space-y-3">
-                <div className="flex items-center justify-between gap-4">
+              <div className="bg-white border border-neutral-200 rounded-md p-4 sm:p-5 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                   <div>
                     <h2 className="text-sm font-semibold text-neutral-900">Template Pesan WhatsApp</h2>
-                    <p className="text-xs text-neutral-500">
+                    <p className="text-xs text-neutral-500 break-words">
                       Variabel tersedia: <code className="font-mono">{'{nama_tamu}'}</code>,{' '}
                       <code className="font-mono">{'{mempelai}'}</code>,{' '}
                       <code className="font-mono">{'{link_undangan}'}</code>

@@ -80,6 +80,7 @@ export interface ThemeRecord {
   defaultFont: string;
   isActive: boolean;
   previewSlug?: string;
+  fileCount?: number;
   createdAt?: string;
 }
 

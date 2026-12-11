@@ -14,8 +14,12 @@
   "dependencies": {
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
+    "@types/adm-zip": "^0.5.8",
+    "@types/bcryptjs": "^2.4.6",
     "@types/pg": "^8.23.1",
     "@vitejs/plugin-react": "^6.1.1",
+    "adm-zip": "^0.6.1",
+    "bcryptjs": "^3.0.3",
     "browser-image-compression": "^2.0.2",
     "dotenv": "^17.2.3",
     "drizzle-kit": "^0.31.11",

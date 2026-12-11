@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ExternalLink,
+  FileArchive,
   FileText,
   Globe,
   KeyRound,
@@ -119,12 +120,17 @@ export default function AdminDashboard() {
   // Theme creation/edit
   const [showThemeForm, setShowThemeForm] = useState(false);
   const [editingThemeId, setEditingThemeId] = useState<string | null>(null);
+  const [deleteThemeConfirmId, setDeleteThemeConfirmId] = useState<string | null>(null);
+  const [themeZipFile, setThemeZipFile] = useState<{
+    name: string;
+    size: number;
+    base64: string;
+  } | null>(null);
   const [themeForm, setThemeForm] = useState({
     name: '',
-    category: 'Editorial',
+    category: 'Custom ZIP',
     description: '',
-    thumbnailUrl: EDITORIAL_ASSETS.themeIvory as string,
-    componentKey: 'ivory-editorial',
+    thumbnailUrl: '',
     defaultFont: 'Cormorant Garamond',
     bg: '#FAF8F5',
     surface: '#F2EDE4',
@@ -293,14 +299,43 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleZipFileSelect = (file: File | undefined) => {
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.zip')) {
+      flash('error', 'Berkas harus berformat .zip (berisi index.html, CSS, JS, dan aset).');
+      return;
+    }
+    if (file.size > 18 * 1024 * 1024) {
+      flash('error', 'Ukuran file ZIP maksimal 18 MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      if (!result) {
+        flash('error', 'Gagal membaca file ZIP.');
+        return;
+      }
+      setThemeZipFile({
+        name: file.name,
+        size: file.size,
+        base64: result,
+      });
+    };
+    reader.onerror = () => {
+      flash('error', 'Gagal membaca file ZIP.');
+    };
+    reader.readAsDataURL(file);
+  };
+
   const openEditTheme = (t: ThemeRecord) => {
     setEditingThemeId(t.id);
+    setThemeZipFile(null);
     setThemeForm({
       name: t.name,
       category: t.category,
       description: t.description,
       thumbnailUrl: t.thumbnailUrl,
-      componentKey: t.componentKey,
       defaultFont: t.defaultFont,
       bg: t.defaultColors?.bg || '#FAF8F5',
       surface: t.defaultColors?.surface || '#F2EDE4',
@@ -312,13 +347,16 @@ export default function AdminDashboard() {
 
   const handleSaveTheme = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!editingThemeId && !themeZipFile) {
+      flash('error', 'Wajib mengunggah file .zip berisi kode template desain terlebih dahulu.');
+      return;
+    }
     setSaving(true);
-    const payload = {
+    const payload: Record<string, unknown> = {
       name: themeForm.name,
       category: themeForm.category,
       description: themeForm.description,
       thumbnailUrl: themeForm.thumbnailUrl,
-      componentKey: themeForm.componentKey,
       defaultFont: themeForm.defaultFont,
       defaultColors: {
         bg: themeForm.bg,
@@ -327,6 +365,9 @@ export default function AdminDashboard() {
         accent: themeForm.accent,
       },
     };
+    if (themeZipFile) {
+      payload.zipBase64 = themeZipFile.base64;
+    }
     try {
       const url = editingThemeId ? `/api/admin/themes/${editingThemeId}` : '/api/admin/themes';
       const method = editingThemeId ? 'PATCH' : 'POST';
@@ -335,12 +376,31 @@ export default function AdminDashboard() {
       if (!res.ok) throw new Error(data.error || 'Gagal menyimpan tema.');
       setShowThemeForm(false);
       setEditingThemeId(null);
+      setThemeZipFile(null);
       await loadAll();
-      flash('success', editingThemeId ? 'Tema berhasil diperbarui.' : 'Tema baru ditambahkan.');
+      flash(
+        'success',
+        editingThemeId
+          ? 'Tema berhasil diperbarui.'
+          : `Tema ZIP berhasil diunggah (${data.theme?.fileCount || 0} berkas) dan aktif di Halaman Utama & Dasbor Klien.`,
+      );
     } catch (err) {
       flash('error', err instanceof Error ? err.message : 'Gagal menyimpan tema.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleDeleteTheme = async (id: string) => {
+    try {
+      const res = await authFetch(`/api/admin/themes/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Gagal menghapus tema.');
+      setDeleteThemeConfirmId(null);
+      setThemes((prev) => prev.filter((item) => item.id !== id));
+      flash('success', 'Tema custom ZIP telah dihapus.');
+    } catch (err) {
+      flash('error', err instanceof Error ? err.message : 'Gagal menghapus tema.');
     }
   };
 
@@ -436,18 +496,20 @@ export default function AdminDashboard() {
       profile={profile}
       onLogout={logout}
       headerAction={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <Link
             to="/dashboard"
-            className="px-3 py-1.5 text-xs font-medium text-neutral-700 border border-neutral-200 rounded-md hover:border-neutral-400 whitespace-nowrap"
+            className="px-2.5 sm:px-3 py-1.5 text-xs font-medium text-neutral-700 border border-neutral-200 rounded-md hover:border-neutral-400 whitespace-nowrap"
           >
-            Dasbor Klien
+            <span className="hidden sm:inline">Dasbor Klien</span>
+            <span className="sm:hidden">Klien</span>
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-neutral-900 text-white rounded-md hover:bg-neutral-800 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-medium bg-neutral-900 text-white rounded-md hover:bg-neutral-800 whitespace-nowrap"
           >
-            <span>Lihat Website</span>
+            <span className="hidden sm:inline">Lihat Website</span>
+            <span className="sm:hidden">Web</span>
             <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
           </Link>
         </div>
@@ -1023,23 +1085,23 @@ export default function AdminDashboard() {
           {/* 4. MANAJEMEN TEMA */}
           {activeTab === 'themes' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                   <h1 className="text-lg font-semibold text-neutral-900">Manajemen Tema</h1>
                   <p className="text-xs text-neutral-500">
-                    Tambah, sunting, atau aktifkan/nonaktifkan tema undangan di katalog publik.
+                    Unggah paket template desain (.zip), sunting detail, atau aktifkan/nonaktifkan tema di katalog publik &amp; dasbor klien.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => {
                     setEditingThemeId(null);
+                    setThemeZipFile(null);
                     setThemeForm({
                       name: '',
-                      category: 'Editorial',
+                      category: 'Custom ZIP',
                       description: '',
-                      thumbnailUrl: EDITORIAL_ASSETS.themeIvory,
-                      componentKey: 'ivory-editorial',
+                      thumbnailUrl: '',
                       defaultFont: 'Cormorant Garamond',
                       bg: '#FAF8F5',
                       surface: '#F2EDE4',
@@ -1051,24 +1113,97 @@ export default function AdminDashboard() {
                   className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium bg-neutral-900 text-white rounded-md hover:bg-neutral-800 whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  <span>{showThemeForm ? 'Tutup Form' : 'Tambah Tema Baru'}</span>
+                  <span>{showThemeForm ? 'Tutup Form' : 'Tambah Tema Baru (ZIP)'}</span>
                 </button>
               </div>
 
               {showThemeForm && (
                 <form
                   onSubmit={handleSaveTheme}
-                  className="bg-white border border-neutral-200 rounded-md p-6 space-y-4"
+                  className="bg-white border border-neutral-200 rounded-md p-6 space-y-5"
                 >
-                  <h2 className="text-sm font-semibold text-neutral-900">
-                    {editingThemeId ? 'Edit Tema Undangan' : 'Tambah Tema Baru'}
-                  </h2>
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h2 className="text-sm font-semibold text-neutral-900">
+                        {editingThemeId ? 'Edit Tema Undangan' : 'Tambah Tema Baru dari File ZIP'}
+                      </h2>
+                      <p className="text-xs text-neutral-500 mt-0.5">
+                        {editingThemeId
+                          ? 'Perbarui detail tema atau unggah file .zip baru untuk mengganti kode template.'
+                          : 'Unggah file .zip berisi kode template (index.html, CSS, JS, gambar/aset). Tema otomatis tampil di Halaman Utama & Dasbor Klien.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Required ZIP Upload Zone */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium text-neutral-700">
+                      File Paket Template (.zip){' '}
+                      {!editingThemeId ? (
+                        <span className="text-red-600">* Wajib</span>
+                      ) : (
+                        <span className="text-neutral-400 font-normal">(Opsional — unggah jika ingin mengganti kode template)</span>
+                      )}
+                    </label>
+                    <label
+                      className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-md border border-dashed cursor-pointer transition-colors ${
+                        themeZipFile
+                          ? 'border-emerald-500/60 bg-emerald-50/50'
+                          : 'border-neutral-300 bg-neutral-50/70 hover:border-neutral-500'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-10 h-10 rounded-md bg-white border border-neutral-200 flex items-center justify-center shrink-0">
+                          <FileArchive
+                            className={`w-5 h-5 ${themeZipFile ? 'text-emerald-700' : 'text-neutral-600'}`}
+                            strokeWidth={1.5}
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          {themeZipFile ? (
+                            <>
+                              <p className="text-xs font-semibold text-neutral-900 truncate">
+                                {themeZipFile.name}
+                              </p>
+                              <p className="text-[11px] text-emerald-700">
+                                Siap diunggah · {(themeZipFile.size / 1024).toFixed(1)} KB
+                              </p>
+                            </>
+                          ) : (
+                            <>
+                              <p className="text-xs font-medium text-neutral-800">
+                                Pilih file template desain (.zip)
+                              </p>
+                              <p className="text-[11px] text-neutral-500">
+                                Wajib memuat index.html (beserta CSS, JS, gambar/font/audio) · Maks. 18 MB
+                              </p>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-neutral-300 rounded-md text-neutral-800 shrink-0">
+                        <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        <span>{themeZipFile ? 'Ganti ZIP' : 'Pilih File ZIP'}</span>
+                      </span>
+                      <input
+                        type="file"
+                        accept=".zip,application/zip,application/x-zip-compressed"
+                        className="hidden"
+                        onChange={(e) => {
+                          handleZipFileSelect(e.target.files?.[0]);
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div className="space-y-1">
-                      <label className="text-xs text-neutral-600">Nama Tema</label>
+                      <label className="text-xs text-neutral-600">Nama Tema *</label>
                       <input
                         type="text"
                         required
+                        placeholder="Contoh: Sunda Klasik Elegan"
                         value={themeForm.name}
                         onChange={(e) => setThemeForm({ ...themeForm, name: e.target.value })}
                         className="w-full px-3 py-2 text-sm border border-neutral-200 rounded-md"
@@ -1078,33 +1213,11 @@ export default function AdminDashboard() {
                       <label className="text-xs text-neutral-600">Kategori</label>
                       <input
                         type="text"
+                        placeholder="Adat Nusantara / Animasi Interaktif / Minimalis"
                         value={themeForm.category}
                         onChange={(e) => setThemeForm({ ...themeForm, category: e.target.value })}
                         className="w-full px-3 py-2 text-sm border border-neutral-200 rounded-md"
                       />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-xs text-neutral-600">Layout Component Key</label>
-                      <select
-                        value={themeForm.componentKey}
-                        onChange={(e) =>
-                          setThemeForm({ ...themeForm, componentKey: e.target.value })
-                        }
-                        className="w-full px-3 py-2 text-sm border border-neutral-200 rounded-md bg-white"
-                      >
-                        <option value="harvestmoon-village">harvestmoon-village (Lembah Mineral Harvest Moon)</option>
-                        <option value="minecraft-voxel">minecraft-voxel (Cherry Grove Minecraft)</option>
-                        <option value="animasi-petualangan-2">animasi-petualangan-2 (Lembah Senja II Storybook)</option>
-                        <option value="animasi-petualangan-1">animasi-petualangan-1 (Lembah Senja I Storybook)</option>
-                        <option value="jawa-keraton">jawa-keraton (Keraton Senja Jawa)</option>
-                        <option value="betawi-bapang">betawi-bapang (Rumah Bapang Betawi)</option>
-                        <option value="bali-pura">bali-pura (Pura Senja Bali)</option>
-                        <option value="kyoto-sakura">kyoto-sakura (Lentera Senja Kyoto)</option>
-                        <option value="minimalist-alabaster">minimalist-alabaster (Alabaster Minimalist)</option>
-                        <option value="ivory-editorial">ivory-editorial (Hangat / Ivory)</option>
-                        <option value="sage-botanical">sage-botanical (Taman / Sage)</option>
-                        <option value="obsidian-evening">obsidian-evening (Malam / Obsidian)</option>
-                      </select>
                     </div>
                     <div className="space-y-1">
                       <label className="text-xs text-neutral-600">Font Judul Default</label>
@@ -1117,20 +1230,23 @@ export default function AdminDashboard() {
                         className="w-full px-3 py-2 text-sm border border-neutral-200 rounded-md"
                       />
                     </div>
-                    <div className="space-y-1 sm:col-span-2">
-                      <label className="text-xs text-neutral-600">Thumbnail URL atau Unggah</label>
+                    <div className="space-y-1 sm:col-span-2 lg:col-span-3">
+                      <label className="text-xs text-neutral-600">
+                        Thumbnail Pratinjau (Opsional — otomatis ambil dari ZIP jika kosong)
+                      </label>
                       <div className="flex gap-2">
                         <input
                           type="text"
+                          placeholder="Kosongkan untuk deteksi otomatis atau unggah gambar thumbnail..."
                           value={themeForm.thumbnailUrl}
                           onChange={(e) =>
                             setThemeForm({ ...themeForm, thumbnailUrl: e.target.value })
                           }
                           className="flex-1 px-3 py-2 text-xs font-mono border border-neutral-200 rounded-md"
                         />
-                        <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs border border-neutral-200 rounded-md cursor-pointer hover:border-neutral-400">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs border border-neutral-200 rounded-md cursor-pointer hover:border-neutral-400 whitespace-nowrap">
                           <Upload className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          <span>Unggah</span>
+                          <span>Unggah Gambar</span>
                           <input
                             type="file"
                             accept="image/*"
@@ -1157,6 +1273,7 @@ export default function AdminDashboard() {
                     <label className="text-xs text-neutral-600">Deskripsi Singkat</label>
                     <textarea
                       rows={2}
+                      placeholder="Jelaskan nuansa desain, animasi, atau gaya undangan pada tema ini..."
                       value={themeForm.description}
                       onChange={(e) => setThemeForm({ ...themeForm, description: e.target.value })}
                       className="w-full px-3 py-2 text-sm border border-neutral-200 rounded-md"
@@ -1188,71 +1305,129 @@ export default function AdminDashboard() {
                   <div className="flex justify-end gap-2">
                     <button
                       type="button"
-                      onClick={() => setShowThemeForm(false)}
+                      onClick={() => {
+                        setShowThemeForm(false);
+                        setThemeZipFile(null);
+                      }}
                       className="px-4 py-2 text-xs border border-neutral-200 rounded-md"
                     >
                       Batal
                     </button>
                     <button
                       type="submit"
-                      disabled={saving}
-                      className="px-4 py-2 text-xs font-medium bg-neutral-900 text-white rounded-md"
+                      disabled={saving || (!editingThemeId && !themeZipFile)}
+                      className="px-4 py-2 text-xs font-medium bg-neutral-900 text-white rounded-md hover:bg-neutral-800 disabled:opacity-50"
                     >
-                      Simpan Tema
+                      {saving
+                        ? 'Mengunggah & Mengekstrak...'
+                        : editingThemeId
+                          ? 'Simpan Perubahan'
+                          : 'Unggah & Simpan Tema'}
                     </button>
                   </div>
                 </form>
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {themes.map((t) => (
-                  <div
-                    key={t.id}
-                    className="bg-white border border-neutral-200 rounded-md overflow-hidden flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="aspect-[4/3] bg-neutral-100 overflow-hidden">
-                        <SafeImage
-                          src={t.thumbnailUrl}
-                          alt={t.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div className="p-4 space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <h3 className="text-sm font-semibold text-neutral-900">{t.name}</h3>
-                          <span
-                            className={`text-xs font-medium ${
-                              t.isActive ? 'text-emerald-700' : 'text-neutral-400'
-                            }`}
-                          >
-                            {t.isActive ? 'Aktif' : 'Nonaktif'}
-                          </span>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {themes.map((t) => {
+                  const isCustomZip = t.componentKey.startsWith('custom:');
+                  return (
+                    <div
+                      key={t.id}
+                      className="bg-white border border-neutral-200 rounded-md overflow-hidden flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="aspect-[4/3] bg-neutral-100 overflow-hidden relative">
+                          <SafeImage
+                            src={t.thumbnailUrl}
+                            alt={t.name}
+                            className="w-full h-full object-cover"
+                          />
+                          {isCustomZip && (
+                            <span className="absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-medium bg-neutral-900/85 text-white rounded">
+                              ZIP · {t.fileCount || 0} berkas
+                            </span>
+                          )}
                         </div>
-                        <p className="text-xs text-neutral-500">
-                          {t.category} · {t.componentKey}
-                        </p>
-                        <p className="text-xs text-neutral-600 line-clamp-2">{t.description}</p>
+                        <div className="p-4 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <h3 className="text-sm font-semibold text-neutral-900">{t.name}</h3>
+                            <span
+                              className={`text-xs font-medium shrink-0 ${
+                                t.isActive ? 'text-emerald-700' : 'text-neutral-400'
+                              }`}
+                            >
+                              {t.isActive ? 'Aktif' : 'Nonaktif'}
+                            </span>
+                          </div>
+                          <p className="text-xs text-neutral-500">
+                            {t.category} · {isCustomZip ? `/${t.slug}` : t.componentKey}
+                          </p>
+                          <p className="text-xs text-neutral-600 line-clamp-2">{t.description}</p>
+                        </div>
+                      </div>
+                      <div className="px-4 py-3 border-t border-neutral-200 flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => openEditTheme(t)}
+                            className="text-xs font-medium text-neutral-700 hover:text-neutral-900"
+                          >
+                            Edit Tema
+                          </button>
+                          {t.previewSlug && (
+                            <Link
+                              to={`/${t.previewSlug}?to=Tamu+Kehormatan`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs text-neutral-600 hover:text-neutral-900 underline underline-offset-2"
+                            >
+                              <span>Demo</span>
+                              <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
+                            </Link>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleThemeActive(t)}
+                            className="text-xs text-neutral-500 hover:text-neutral-900"
+                          >
+                            {t.isActive ? 'Nonaktifkan' : 'Aktifkan'}
+                          </button>
+                          {isCustomZip &&
+                            (deleteThemeConfirmId === t.id ? (
+                              <div className="flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteTheme(t.id)}
+                                  className="px-2 py-0.5 text-[11px] font-medium bg-red-600 text-white rounded"
+                                >
+                                  Hapus
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setDeleteThemeConfirmId(null)}
+                                  className="px-1.5 py-0.5 text-[11px] border border-neutral-200 rounded"
+                                >
+                                  Batal
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setDeleteThemeConfirmId(t.id)}
+                                className="p-1 text-neutral-400 hover:text-red-600"
+                                aria-label="Hapus tema custom"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                              </button>
+                            ))}
+                        </div>
                       </div>
                     </div>
-                    <div className="px-4 py-3 border-t border-neutral-200 flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => openEditTheme(t)}
-                        className="text-xs font-medium text-neutral-700 hover:text-neutral-900"
-                      >
-                        Edit Tema
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleToggleThemeActive(t)}
-                        className="text-xs text-neutral-500 hover:text-neutral-900"
-                      >
-                        {t.isActive ? 'Nonaktifkan' : 'Aktifkan'}
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -1260,7 +1435,7 @@ export default function AdminDashboard() {
           {/* 5. PENGATURAN WEBSITE (GLOBAL) */}
           {activeTab === 'settings' && settings && (
             <form onSubmit={handleSaveSettings} className="space-y-6">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div>
                   <h1 className="text-lg font-semibold text-neutral-900">
                     Pengaturan Website Global

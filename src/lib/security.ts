@@ -1,6 +1,8 @@
 import crypto from 'crypto';
+import bcrypt from 'bcryptjs';
 
 const EPHEMERAL_SESSION_SECRET = crypto.randomBytes(32).toString('hex');
+export const SESSION_COOKIE_NAME = 'jigsatech_session';
 
 function getSessionSecret(): string {
   const configured = process.env['SESSION_SECRET'];
@@ -14,13 +16,52 @@ export function hashPassword(password: string): string {
 }
 
 export function verifyPassword(password: string, storedHash: string | null | undefined): boolean {
-  if (!storedHash || !storedHash.includes(':')) return false;
+  if (!storedHash) return false;
+  // Support PostgreSQL pgcrypto bcrypt hashes ($2a$, $2b$, $2y$) created directly in Supabase SQL
+  if (
+    storedHash.startsWith('$2a$') ||
+    storedHash.startsWith('$2b$') ||
+    storedHash.startsWith('$2y$')
+  ) {
+    try {
+      return bcrypt.compareSync(password, storedHash);
+    } catch {
+      return false;
+    }
+  }
+  // Support app-generated scrypt hashes (salt:hex)
+  if (!storedHash.includes(':')) return false;
   const [salt, keyHex] = storedHash.split(':');
   if (!salt || !keyHex) return false;
   const derived = crypto.scryptSync(password, salt, 64);
   const keyBuf = Buffer.from(keyHex, 'hex');
   if (derived.length !== keyBuf.length) return false;
   return crypto.timingSafeEqual(derived, keyBuf);
+}
+
+export function parseCookieValue(cookieHeader: string | undefined, name: string): string | null {
+  if (!cookieHeader) return null;
+  const parts = cookieHeader.split(';');
+  for (const part of parts) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    const key = part.slice(0, idx).trim();
+    if (key === name) {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return null;
+}
+
+export function buildSessionCookie(token: string, isSecure: boolean): string {
+  const maxAge = 60 * 60 * 24 * 7; // 7 days
+  const sameSite = isSecure ? 'SameSite=None; Secure' : 'SameSite=Lax';
+  return `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; Max-Age=${maxAge}; HttpOnly; ${sameSite}`;
+}
+
+export function buildClearSessionCookie(isSecure: boolean): string {
+  const sameSite = isSecure ? 'SameSite=None; Secure' : 'SameSite=Lax';
+  return `${SESSION_COOKIE_NAME}=; Path=/; Max-Age=0; HttpOnly; ${sameSite}`;
 }
 
 export interface SessionPayload {
@@ -78,6 +119,8 @@ export const RESERVED_SLUGS = new Set([
   'preview',
   'assets',
   'uploads',
+  'uploaded-templates',
+  'templates',
   'auth',
   'settings',
   'themes',
@@ -104,6 +147,7 @@ export function isSafeMediaOrHttpUrl(url: string): boolean {
     url.startsWith('/assets/') ||
     url.startsWith('/src/assets/') ||
     url.startsWith('/api/media/') ||
+    url.startsWith('/uploaded-templates/') ||
     url.startsWith('preset:')
   ) {
     return true;

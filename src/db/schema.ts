@@ -22,7 +22,6 @@ import type {
 
 export const profiles = pgTable('profiles', {
   id: uuid('id').defaultRandom().primaryKey(),
-  firebaseUid: text('firebase_uid').unique(),
   email: text('email').notNull().unique(),
   passwordHash: text('password_hash'),
   fullName: text('full_name').notNull(),
@@ -107,13 +106,13 @@ export const rsvps = pgTable('rsvps', {
 
 export const siteSettings = pgTable('site_settings', {
   id: integer('id').primaryKey().default(1),
-  siteName: text('site_name').notNull().default('Seremoni'),
-  logoUrl: text('logo_url').notNull().default(''),
-  faviconUrl: text('favicon_url').notNull().default(''),
+  siteName: text('site_name').notNull().default('JIGSA TECH'),
+  logoUrl: text('logo_url').notNull().default('/assets/aistudio/jigsatech_J_f0f377b0.png'),
+  faviconUrl: text('favicon_url').notNull().default('/assets/aistudio/jigsatech_J_f0f377b0.png'),
   seoDescription: text('seo_description').notNull().default(''),
   whatsappCs: text('whatsapp_cs').notNull().default('6281234567890'),
-  instagram: text('instagram').notNull().default('@seremoni.id'),
-  contactEmail: text('contact_email').notNull().default('halo@seremoni.id'),
+  instagram: text('instagram').notNull().default('@jigsatech.id'),
+  contactEmail: text('contact_email').notNull().default('halo@jigsatech.id'),
   heroData: jsonb('hero_data').$type<HeroData>().notNull(),
   pricingPlans: jsonb('pricing_plans').$type<PricingPlan[]>().notNull(),
   faqs: jsonb('faqs').$type<FaqItem[]>().notNull(),
@@ -130,12 +129,32 @@ export const mediaAssets = pgTable('media_assets', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
+export const themeFiles = pgTable('theme_files', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  themeId: uuid('theme_id')
+    .references(() => themes.id, { onDelete: 'cascade' })
+    .notNull(),
+  filePath: text('file_path').notNull(),
+  mimeType: text('mime_type').notNull(),
+  contentBase64: text('content_base64').notNull(),
+  sizeBytes: integer('size_bytes').notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
 export const profilesRelations = relations(profiles, ({ many }) => ({
   invitations: many(invitations),
 }));
 
 export const themesRelations = relations(themes, ({ many }) => ({
   invitations: many(invitations),
+  files: many(themeFiles),
+}));
+
+export const themeFilesRelations = relations(themeFiles, ({ one }) => ({
+  theme: one(themes, {
+    fields: [themeFiles.themeId],
+    references: [themes.id],
+  }),
 }));
 
 export const invitationsRelations = relations(invitations, ({ one, many }) => ({

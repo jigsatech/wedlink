@@ -7,8 +7,10 @@ import {
   ChevronUp,
   ExternalLink,
   Mail,
+  Menu,
   MessageCircle,
   Phone,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { SafeImage } from '../components/SafeImage.tsx';
@@ -62,6 +64,7 @@ export default function LandingPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('Semua');
   const [openFaqId, setOpenFaqId] = useState<string | null>(null);
   const [previewThemeIdx, setPreviewThemeIdx] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -124,29 +127,30 @@ export default function LandingPage() {
     : '/login';
 
   const handleScrollToTop = () => {
+    setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1C1917]">
-      {/* Top Bar Contract: Exactly 3 zones separated by gap-8 */}
+    <div className="min-h-screen bg-[#FAF8F5] text-[#1C1917] overflow-x-clip">
+      {/* Top Bar Contract: Responsive across mobile, tablet, and desktop */}
       <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-sm border-b border-[#1C1917]/10">
-        <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-8">
           <Link
             to="/"
             onClick={handleScrollToTop}
             aria-label={`${siteName} — kembali ke paling atas`}
-            className="inline-flex items-center gap-2.5 font-serif text-2xl font-semibold tracking-tight text-[#1C1917] hover:opacity-80 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 sm:gap-2.5 font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#1C1917] hover:opacity-80 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
           >
             <img
               src={brandLogoUrl}
               alt={`${siteName} logo`}
-              className="w-8 h-8 object-contain mix-blend-multiply shrink-0"
+              className="w-7 h-7 sm:w-8 sm:h-8 object-contain mix-blend-multiply shrink-0"
             />
             <span>{siteName}</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm text-[#57534E]">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-sm text-[#57534E]">
             <a
               href="#katalog"
               className="hover:text-[#1C1917] transition-colors whitespace-nowrap shrink-0"
@@ -173,38 +177,72 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <Link
               to={dashboardHref}
-              className="px-4 py-2 text-sm font-medium bg-[#1C1917] text-[#FAF8F5] rounded-md hover:bg-[#332E2A] transition-colors whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium bg-[#1C1917] text-[#FAF8F5] rounded-md hover:bg-[#332E2A] transition-colors whitespace-nowrap shrink-0"
             >
               {profile ? (profile.role === 'admin' ? 'Dasbor Admin' : 'Dasbor Klien') : 'Masuk Dasbor'}
             </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden w-9 h-9 inline-flex items-center justify-center rounded-md border border-[#1C1917]/15 text-[#1C1917] hover:bg-[#EFEAE1] transition-colors"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4" strokeWidth={1.75} />
+              ) : (
+                <Menu className="w-4 h-4" strokeWidth={1.75} />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Dropdown */}
+        {mobileMenuOpen && (
+          <nav className="md:hidden border-t border-[#1C1917]/10 bg-[#FAF8F5] px-4 py-3 space-y-1">
+            {[
+              { href: '#katalog', label: 'Katalog Tema' },
+              { href: '#harga', label: 'Paket Harga' },
+              { href: '#keunggulan', label: 'Keunggulan' },
+              { href: '#faq', label: 'Tanya Jawab' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2.5 text-sm font-medium text-[#44403C] hover:text-[#1C1917] hover:bg-[#F2EDE4] rounded-md transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       {/* Hero Section: Asymmetric editorial split with live mobile device preview */}
-      <section className="max-w-[1200px] mx-auto px-6 pt-14 pb-20 lg:pt-20 lg:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-7 space-y-7">
-            <p className="text-xs font-medium tracking-[0.14em] text-[#78716C]">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-7">
+            <p className="text-[11px] sm:text-xs font-medium tracking-[0.14em] text-[#78716C]">
               SMART DIGITAL SOLUTION · Undangan Pernikahan Digital
             </p>
             <h1
               className="font-serif font-medium text-[#1C1917] leading-[1.08] tracking-tight"
-              style={{ fontSize: 'clamp(2.35rem, 4.3vw, 3.85rem)' }}
+              style={{ fontSize: 'clamp(2.1rem, 4.3vw, 3.85rem)' }}
             >
               {hero.headline}
             </h1>
-            <p className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-[58ch]">
+            <p className="text-sm sm:text-base lg:text-lg text-[#57534E] leading-relaxed max-w-[58ch]">
               {hero.subheadline}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <a
                 href="#katalog"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium bg-[#1C1917] text-[#FAF8F5] rounded-md hover:bg-[#332E2A] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 text-sm font-medium bg-[#1C1917] text-[#FAF8F5] rounded-md hover:bg-[#332E2A] transition-colors whitespace-nowrap"
               >
                 <span>{hero.ctaPrimary}</span>
                 <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
@@ -213,35 +251,41 @@ export default function LandingPage() {
                 href={makeOrderLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium border border-[#1C1917]/20 text-[#1C1917] rounded-md hover:border-[#1C1917] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 text-sm font-medium border border-[#1C1917]/20 text-[#1C1917] rounded-md hover:border-[#1C1917] transition-colors whitespace-nowrap"
               >
                 <span>{hero.ctaSecondary}</span>
               </a>
             </div>
 
-            <div className="pt-8 border-t border-[#1C1917]/10 grid grid-cols-3 gap-6 max-w-lg">
+            <div className="pt-6 sm:pt-8 border-t border-[#1C1917]/10 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg">
               <div>
-                <p className="font-serif text-2xl sm:text-3xl text-[#1C1917] tabular-nums">
-                  {themes.length || 8} Tema
+                <p className="font-serif text-xl sm:text-3xl text-[#1C1917] tabular-nums">
+                  {themes.length || 12} Tema
                 </p>
-                <p className="text-xs text-[#78716C] mt-1">Adat Nusantara &amp; Editorial</p>
+                <p className="text-[11px] sm:text-xs text-[#78716C] mt-1">
+                  Interaktif, Adat &amp; Editorial
+                </p>
               </div>
               <div>
-                <p className="font-serif text-2xl sm:text-3xl text-[#1C1917] tabular-nums">
+                <p className="font-serif text-xl sm:text-3xl text-[#1C1917] tabular-nums">
                   &lt; 2 Detik
                 </p>
-                <p className="text-xs text-[#78716C] mt-1">Waktu muat mobile-first</p>
+                <p className="text-[11px] sm:text-xs text-[#78716C] mt-1">
+                  Waktu muat mobile-first
+                </p>
               </div>
               <div>
-                <p className="font-serif text-2xl sm:text-3xl text-[#1C1917] tabular-nums">100%</p>
-                <p className="text-xs text-[#78716C] mt-1">Tautan tamu personal WA</p>
+                <p className="font-serif text-xl sm:text-3xl text-[#1C1917] tabular-nums">100%</p>
+                <p className="text-[11px] sm:text-xs text-[#78716C] mt-1">
+                  Tautan tamu personal WA
+                </p>
               </div>
             </div>
           </div>
 
           {/* Mobile Invitation Live Frame */}
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="w-full max-w-[330px] rounded-[2.25rem] border border-[#1C1917]/15 bg-[#1C1917] p-2.5 shadow-sm">
+            <div className="w-full max-w-[295px] sm:max-w-[330px] rounded-[2.1rem] sm:rounded-[2.25rem] border border-[#1C1917]/15 bg-[#1C1917] p-2.5 shadow-sm">
               <div
                 className="relative rounded-[1.75rem] overflow-hidden aspect-[9/16] flex flex-col justify-between"
                 style={{
@@ -302,7 +346,7 @@ export default function LandingPage() {
             </div>
 
             {themes.length > 1 && (
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 p-1 bg-[#F2EDE4] rounded-lg max-w-[360px]">
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 p-1 bg-[#F2EDE4] rounded-lg max-w-full sm:max-w-[380px]">
                 {themes.slice(0, 4).map((t, idx) => (
                   <button
                     key={t.id}
@@ -324,9 +368,9 @@ export default function LandingPage() {
       </section>
 
       {/* Katalog Tema */}
-      <section id="katalog" className="border-t border-[#1C1917]/10 bg-[#F4F0E9]/60 py-20 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <section id="katalog" className="border-t border-[#1C1917]/10 bg-[#F4F0E9]/60 py-16 sm:py-20 lg:py-24">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div className="space-y-3 max-w-xl">
               <p className="text-sm text-[#78716C]">Katalog Tema</p>
               <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917] leading-tight">
@@ -334,26 +378,28 @@ export default function LandingPage() {
               </h2>
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-[#E9E3D8] rounded-lg self-start md:self-auto overflow-x-auto">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    selectedCategory === cat
-                      ? 'bg-[#FAF8F5] text-[#1C1917] shadow-xs'
-                      : 'text-[#57534E] hover:text-[#1C1917]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            <div className="w-full lg:w-auto max-w-full overflow-x-auto no-scrollbar">
+              <div className="inline-flex items-center gap-1 p-1 bg-[#E9E3D8] rounded-lg">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                      selectedCategory === cat
+                        ? 'bg-[#FAF8F5] text-[#1C1917] shadow-xs'
+                        : 'text-[#57534E] hover:text-[#1C1917]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="space-y-4 animate-pulse">
                   <div className="aspect-[3/4] bg-[#E7E1D6] rounded-md" />
@@ -363,7 +409,7 @@ export default function LandingPage() {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {filteredThemes.map((theme) => (
                 <article
                   key={theme.id}
@@ -417,8 +463,8 @@ export default function LandingPage() {
       </section>
 
       {/* Keunggulan & Cara Kerja — Asymmetric Editorial List */}
-      <section id="keunggulan" className="py-20 lg:py-28 max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <section id="keunggulan" className="py-16 sm:py-20 lg:py-28 max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
             <p className="text-sm text-[#78716C]">Keunggulan Platform</p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917] leading-tight">
@@ -443,15 +489,15 @@ export default function LandingPage() {
             {CAPABILITIES.map((cap) => (
               <div
                 key={cap.index}
-                className="py-8 first:pt-6 last:pb-6 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6"
+                className="py-6 sm:py-8 first:pt-6 last:pb-6 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6"
               >
                 <div className="sm:col-span-2">
                   <span className="font-serif text-2xl text-[#8C6A4A] tabular-nums">
                     {cap.index}
                   </span>
                 </div>
-                <div className="sm:col-span-10 space-y-2.5">
-                  <h3 className="font-serif text-2xl font-medium text-[#1C1917]">{cap.title}</h3>
+                <div className="sm:col-span-10 space-y-2">
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#1C1917]">{cap.title}</h3>
                   <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
                     {cap.description}
                   </p>
@@ -464,9 +510,9 @@ export default function LandingPage() {
       </section>
 
       {/* Daftar Paket & Harga */}
-      <section id="harga" className="border-t border-[#1C1917]/10 bg-[#F4F0E9]/60 py-20 lg:py-24">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="max-w-xl space-y-3 mb-14">
+      <section id="harga" className="border-t border-[#1C1917]/10 bg-[#F4F0E9]/60 py-16 sm:py-20 lg:py-24">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="max-w-xl space-y-3 mb-10 sm:mb-14">
             <p className="text-sm text-[#78716C]">Paket &amp; Harga</p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917] leading-tight">
               Sekali bayar tanpa biaya tersembunyi
@@ -477,11 +523,11 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {(settings?.pricingPlans || []).map((plan) => (
               <div
                 key={plan.id}
-                className={`flex flex-col justify-between p-7 rounded-md border ${
+                className={`flex flex-col justify-between p-6 sm:p-7 rounded-md border ${
                   plan.highlighted
                     ? 'bg-[#1C1917] text-[#FAF8F5] border-[#1C1917]'
                     : 'bg-[#FAF8F5] text-[#1C1917] border-[#1C1917]/12'
@@ -551,8 +597,8 @@ export default function LandingPage() {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-20 lg:py-24 max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section id="faq" className="py-16 sm:py-20 lg:py-24 max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           <div className="lg:col-span-4 space-y-3">
             <p className="text-sm text-[#78716C]">Tanya Jawab</p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917] leading-tight">
@@ -583,10 +629,10 @@ export default function LandingPage() {
                   <button
                     type="button"
                     onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                    className="w-full py-5 flex items-center justify-between gap-4 text-left"
+                    className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-base font-medium text-[#1C1917]">{faq.question}</span>
+                    <span className="text-sm sm:text-base font-medium text-[#1C1917]">{faq.question}</span>
                     {isOpen ? (
                       <ChevronUp className="w-4 h-4 text-[#78716C] shrink-0" strokeWidth={1.5} />
                     ) : (
@@ -594,7 +640,7 @@ export default function LandingPage() {
                     )}
                   </button>
                   {isOpen && (
-                    <div className="pb-5 pr-8 text-sm text-[#57534E] leading-relaxed">
+                    <div className="pb-5 pr-4 sm:pr-8 text-sm text-[#57534E] leading-relaxed">
                       {faq.answer}
                     </div>
                   )}
@@ -607,7 +653,7 @@ export default function LandingPage() {
 
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-[#1C1917]/10 bg-[#F4F0E9]/40">
-        <div className="max-w-[1200px] mx-auto px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="space-y-3">
             <Link
               to="/"

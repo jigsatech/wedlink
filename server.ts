@@ -5,7 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { createServer as createViteServer } from 'vite';
-import { db } from './src/db/index.ts';
+import { db, getDatabaseProvider, isSupabaseUrlHttpProjectUrl } from './src/db/index.ts';
 import {
   galleryImages,
   guests,
@@ -14,6 +14,7 @@ import {
   profiles,
   rsvps,
   siteSettings,
+  themeFiles,
   themes,
 } from './src/db/schema.ts';
 import {
@@ -22,8 +23,11 @@ import {
   DEFAULT_WHATSAPP_TEMPLATE,
   ensureSeeded,
 } from './src/db/seed.ts';
+import { extractTemplateZip, injectBridgeIntoHtml } from './src/lib/zipTemplate.ts';
 import { requireAdmin, requireAuth, type AuthRequest } from './src/middleware/auth.ts';
 import {
+  buildClearSessionCookie,
+  buildSessionCookie,
   createSessionToken,
   escapeHtml,
   hashPassword,
@@ -46,7 +50,208 @@ async function startServer() {
   const isProd = process.env['NODE_ENV'] === 'production';
 
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '15mb' }));
+  app.use(express.json({ limit: '30mb' }));
+
+  let themeFilesTableReady = false;
+  async function ensureThemeFilesTable() {
+    if (themeFilesTableReady) return;
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS public.theme_files (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        theme_id uuid NOT NULL REFERENCES public.themes(id) ON DELETE CASCADE,
+        file_path text NOT NULL,
+        mime_type text NOT NULL,
+        content_base64 text NOT NULL,
+        size_bytes integer NOT NULL CHECK (size_bytes >= 0),
+        created_at timestamp NOT NULL DEFAULT now(),
+        UNIQUE (theme_id, file_path)
+      )
+    `);
+    await db.execute(sql`
+      CREATE INDEX IF NOT EXISTS idx_theme_files_theme_path
+      ON public.theme_files(theme_id, file_path)
+    `);
+    themeFilesTableReady = true;
+  }
+
+  async function ensureDemoInvitationForTheme(
+    themeId: string,
+    themeSlug: string,
+    thumbnailUrl: string,
+    fallbackUserId: string,
+  ): Promise<string> {
+    const existing = await db
+      .select({ slug: invitations.slug })
+      .from(invitations)
+      .where(and(eq(invitations.themeId, themeId), eq(invitations.status, 'published')))
+      .limit(1);
+    if (existing.length > 0) return existing[0].slug;
+
+    const showcaseRows = await db
+      .select({ id: profiles.id })
+      .from(profiles)
+      .where(eq(profiles.email, 'showcase@jigsatech.id'))
+      .limit(1);
+    const ownerId = showcaseRows[0]?.id || fallbackUserId;
+
+    let demoSlug = sanitizeSlug(`demo-${themeSlug}`);
+    if (!isValidSlug(demoSlug)) {
+      demoSlug = `demo-${Date.now().toString().slice(-6)}`;
+    }
+    const slugConflict = await db
+      .select({ id: invitations.id })
+      .from(invitations)
+      .where(eq(invitations.slug, demoSlug))
+      .limit(1);
+    if (slugConflict.length > 0) {
+      demoSlug = `${demoSlug.slice(0, 56)}-${Math.floor(100 + Math.random() * 900)}`;
+    }
+
+    const defaults = createDefaultInvitationContent('Raka', 'Nadia');
+    const [createdInv] = await db
+      .insert(invitations)
+      .values({
+        userId: ownerId,
+        themeId,
+        slug: demoSlug,
+        status: 'published',
+        expiresAt: new Date('2029-12-31T23:59:59Z'),
+        coverImageUrl: thumbnailUrl || EDITORIAL_ASSETS.heroCouple,
+        coupleData: defaults.coupleData,
+        eventsData: defaults.eventsData,
+        loveStory: defaults.loveStory,
+        giftsData: defaults.giftsData,
+        musicUrl: 'preset:melodi-pagi',
+        musicTitle: 'Melodi Pagi — Akustik Harpa',
+        whatsappTemplate: DEFAULT_WHATSAPP_TEMPLATE,
+        sectionConfig: DEFAULT_SECTION_CONFIG,
+      })
+      .returning();
+
+    if (createdInv) {
+      await db.insert(galleryImages).values([
+        {
+          invitationId: createdInv.id,
+          imageUrl: EDITORIAL_ASSETS.heroCouple,
+          caption: 'Sesi pagi di halaman batu',
+          sortOrder: 1,
+        },
+        {
+          invitationId: createdInv.id,
+          imageUrl: EDITORIAL_ASSETS.themeIvory,
+          caption: 'Detail kertas undangan dan pita sutra',
+          sortOrder: 2,
+        },
+        {
+          invitationId: createdInv.id,
+          imageUrl: EDITORIAL_ASSETS.themeSage,
+          caption: 'Rangkaian meja taman untuk makan siang',
+          sortOrder: 3,
+        },
+      ]);
+
+      await db.insert(rsvps).values([
+        {
+          invitationId: createdInv.id,
+          guestName: 'Bapak Budi Santoso & Keluarga',
+          attendance: 'hadir',
+          guestCount: 2,
+          message: 'Selamat menempuh hidup baru, semoga selalu diberkahi kebahagiaan.',
+          isVisible: true,
+        },
+      ]);
+    }
+
+    return demoSlug;
+  }
+
+  // =========================================================================
+  // PUBLIC UPLOADED ZIP TEMPLATE SERVING (/uploaded-templates/:slug/*)
+  // =========================================================================
+  app.use('/uploaded-templates', async (req, res) => {
+    try {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.status(405).send('Method Not Allowed');
+        return;
+      }
+      await ensureThemeFilesTable();
+
+      const rawPath = decodeURIComponent(req.path || '/');
+      if (rawPath.includes('..') || rawPath.includes('\0')) {
+        res.status(400).send('Invalid template path');
+        return;
+      }
+
+      const trimmed = rawPath.replace(/^\/+/, '');
+      if (!trimmed) {
+        res.status(404).send('Template not found');
+        return;
+      }
+
+      const slashIdx = trimmed.indexOf('/');
+      const themeSlug = sanitizeSlug(slashIdx === -1 ? trimmed : trimmed.slice(0, slashIdx));
+      if (!themeSlug) {
+        res.status(404).send('Template not found');
+        return;
+      }
+
+      // Redirect /uploaded-templates/:slug (without trailing slash) to /index.html so relative paths resolve
+      if (slashIdx === -1) {
+        const qs = req.originalUrl.includes('?')
+          ? req.originalUrl.slice(req.originalUrl.indexOf('?'))
+          : '';
+        res.redirect(302, `/uploaded-templates/${encodeURIComponent(themeSlug)}/index.html${qs}`);
+        return;
+      }
+
+      const relPathRaw = trimmed.slice(slashIdx + 1).replace(/^\/+/, '');
+      const requestedFile = relPathRaw === '' ? 'index.html' : relPathRaw;
+
+      const themeRows = await db
+        .select({ id: themes.id, slug: themes.slug })
+        .from(themes)
+        .where(eq(themes.slug, themeSlug))
+        .limit(1);
+
+      if (themeRows.length === 0) {
+        res.status(404).send('Template tidak ditemukan.');
+        return;
+      }
+
+      const fileRows = await db
+        .select({
+          mimeType: themeFiles.mimeType,
+          contentBase64: themeFiles.contentBase64,
+        })
+        .from(themeFiles)
+        .where(and(eq(themeFiles.themeId, themeRows[0].id), eq(themeFiles.filePath, requestedFile)))
+        .limit(1);
+
+      if (fileRows.length === 0) {
+        res.status(404).send('Berkas template tidak ditemukan.');
+        return;
+      }
+
+      const fileRow = fileRows[0];
+      res.setHeader('Content-Type', fileRow.mimeType);
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'public, max-age=300');
+
+      if (fileRow.mimeType.startsWith('text/html')) {
+        const htmlRaw = Buffer.from(fileRow.contentBase64, 'base64').toString('utf8');
+        const hydratedHtml = injectBridgeIntoHtml(htmlRaw);
+        res.send(hydratedHtml);
+        return;
+      }
+
+      const buf = Buffer.from(fileRow.contentBase64, 'base64');
+      res.setHeader('Content-Length', buf.length);
+      res.send(buf);
+    } catch (error) {
+      console.error('GET /uploaded-templates error:', error);
+      res.status(500).send('Gagal memuat berkas template.');
+    }
+  });
 
   // =========================================================================
   // PUBLIC MEDIA SERVING
@@ -310,6 +515,8 @@ async function startServer() {
         .returning();
 
       const token = createSessionToken(created.id, 'admin');
+      const isSecure = req.secure || req.headers['x-forwarded-proto'] === 'https';
+      res.setHeader('Set-Cookie', buildSessionCookie(token, isSecure));
       res.status(201).json({
         token,
         profile: {
@@ -346,6 +553,13 @@ async function startServer() {
         .limit(1);
 
       if (rows.length === 0 || !verifyPassword(password, rows[0].passwordHash)) {
+        if (isSupabaseUrlHttpProjectUrl()) {
+          res.status(503).json({
+            error:
+              'Secret SUPABASE_DB_URL masih berisi Project URL (https://...). Ganti dengan PostgreSQL Connection String (postgresql://...) dari Supabase → Connect → Transaction pooler.',
+          });
+          return;
+        }
         res.status(401).json({ error: 'Email atau kata sandi tidak sesuai.' });
         return;
       }
@@ -358,6 +572,8 @@ async function startServer() {
 
       const role: 'admin' | 'client' = user.role === 'admin' ? 'admin' : 'client';
       const token = createSessionToken(user.id, role);
+      const isSecure = req.secure || req.headers['x-forwarded-proto'] === 'https';
+      res.setHeader('Set-Cookie', buildSessionCookie(token, isSecure));
 
       res.json({
         token,
@@ -375,6 +591,12 @@ async function startServer() {
       console.error('POST /api/auth/login error:', error);
       res.status(500).json({ error: 'Gagal memproses login.' });
     }
+  });
+
+  app.post('/api/auth/logout', (req, res) => {
+    const isSecure = req.secure || req.headers['x-forwarded-proto'] === 'https';
+    res.setHeader('Set-Cookie', buildClearSessionCookie(isSecure));
+    res.json({ ok: true });
   });
 
   app.get('/api/auth/me', requireAuth, async (req: AuthRequest, res) => {
@@ -1200,22 +1422,54 @@ async function startServer() {
   app.get('/api/admin/themes', requireAuth, requireAdmin, async (_req, res) => {
     try {
       await ensureSeeded();
+      await ensureThemeFilesTable();
       const rows = await db.select().from(themes).orderBy(asc(themes.createdAt));
-      res.json({ themes: rows });
+
+      const fileCounts = await db
+        .select({
+          themeId: themeFiles.themeId,
+          count: sql<number>`count(*)::int`,
+        })
+        .from(themeFiles)
+        .groupBy(themeFiles.themeId);
+      const countMap = new Map(fileCounts.map((r) => [r.themeId, r.count]));
+
+      const publishedInvs = await db
+        .select({
+          themeId: invitations.themeId,
+          slug: invitations.slug,
+        })
+        .from(invitations)
+        .where(eq(invitations.status, 'published'));
+      const previewMap = new Map<string, string>();
+      for (const inv of publishedInvs) {
+        if (inv.themeId && !previewMap.has(inv.themeId)) {
+          previewMap.set(inv.themeId, inv.slug);
+        }
+      }
+
+      res.json({
+        themes: rows.map((t) => ({
+          ...t,
+          fileCount: countMap.get(t.id) ?? 0,
+          previewSlug: previewMap.get(t.id) || undefined,
+        })),
+      });
     } catch (error) {
       console.error('GET /api/admin/themes error:', error);
       res.status(500).json({ error: 'Gagal memuat daftar tema.' });
     }
   });
 
-  app.post('/api/admin/themes', requireAuth, requireAdmin, async (req, res) => {
+  app.post('/api/admin/themes', requireAuth, requireAdmin, async (req: AuthRequest, res) => {
     try {
+      await ensureSeeded();
+      await ensureThemeFilesTable();
       const name = String(req.body?.name || '').trim().slice(0, 80);
-      const slug = sanitizeSlug(String(req.body?.slug || name));
-      const category = String(req.body?.category || 'Editorial').trim().slice(0, 40);
+      const baseSlug = sanitizeSlug(String(req.body?.slug || name));
+      const category = String(req.body?.category || 'Custom ZIP').trim().slice(0, 40) || 'Custom ZIP';
       const description = String(req.body?.description || '').trim().slice(0, 280);
-      const thumbnailUrl = String(req.body?.thumbnailUrl || EDITORIAL_ASSETS.themeIvory).trim();
-      const componentKey = String(req.body?.componentKey || 'ivory-editorial').trim();
+      const requestedThumbnail = String(req.body?.thumbnailUrl || '').trim();
       const defaultFont = String(req.body?.defaultFont || 'Cormorant Garamond').trim();
       const defaultColors = req.body?.defaultColors || {
         bg: '#FAF8F5',
@@ -1223,21 +1477,56 @@ async function startServer() {
         text: '#1C1917',
         accent: '#8C6A4A',
       };
+      const zipBase64 = typeof req.body?.zipBase64 === 'string' ? req.body.zipBase64.trim() : '';
 
-      if (!name || !slug) {
+      if (!name || !baseSlug) {
         res.status(400).json({ error: 'Nama tema wajib diisi.' });
         return;
       }
+      if (!zipBase64) {
+        res.status(400).json({
+          error: 'Wajib mengunggah file .zip berisi kode template (index.html, CSS, JS, dan aset).',
+        });
+        return;
+      }
+
+      let extracted;
+      try {
+        extracted = extractTemplateZip(zipBase64);
+      } catch (zipErr) {
+        res.status(400).json({
+          error: zipErr instanceof Error ? zipErr.message : 'File ZIP tidak valid.',
+        });
+        return;
+      }
+
+      let finalSlug = baseSlug;
+      const slugExists = await db
+        .select({ id: themes.id })
+        .from(themes)
+        .where(eq(themes.slug, finalSlug))
+        .limit(1);
+      if (slugExists.length > 0) {
+        finalSlug = `${finalSlug.slice(0, 56)}-${Math.floor(100 + Math.random() * 900)}`;
+      }
+
+      const autoThumb = extracted.detectedThumbnailPath
+        ? `/uploaded-templates/${finalSlug}/${extracted.detectedThumbnailPath}`
+        : '';
+      const thumbnailUrl = requestedThumbnail || autoThumb || EDITORIAL_ASSETS.themeIvory;
+
       if (!isSafeMediaOrHttpUrl(thumbnailUrl)) {
         res.status(400).json({ error: 'URL thumbnail tidak valid.' });
         return;
       }
 
+      const componentKey = `custom:${finalSlug}`;
+
       const [created] = await db
         .insert(themes)
         .values({
           name,
-          slug,
+          slug: finalSlug,
           category,
           description,
           thumbnailUrl,
@@ -1248,16 +1537,50 @@ async function startServer() {
         })
         .returning();
 
-      res.status(201).json({ theme: created });
+      // Insert extracted ZIP files in chunks to avoid oversized parameter lists
+      const chunkSize = 25;
+      for (let i = 0; i < extracted.files.length; i += chunkSize) {
+        const chunk = extracted.files.slice(i, i + chunkSize).map((f) => ({
+          themeId: created.id,
+          filePath: f.filePath,
+          mimeType: f.mimeType,
+          contentBase64: f.contentBase64,
+          sizeBytes: f.sizeBytes,
+        }));
+        await db.insert(themeFiles).values(chunk);
+      }
+
+      const previewSlug = await ensureDemoInvitationForTheme(
+        created.id,
+        created.slug,
+        created.thumbnailUrl,
+        req.profile!.id,
+      );
+
+      res.status(201).json({
+        theme: {
+          ...created,
+          fileCount: extracted.files.length,
+          previewSlug,
+        },
+      });
     } catch (error) {
       console.error('POST /api/admin/themes error:', error);
       res.status(500).json({ error: 'Gagal menambahkan tema baru.' });
     }
   });
 
-  app.patch('/api/admin/themes/:id', requireAuth, requireAdmin, async (req, res) => {
+  app.patch('/api/admin/themes/:id', requireAuth, requireAdmin, async (req: AuthRequest, res) => {
     try {
+      await ensureThemeFilesTable();
       const id = String(req.params.id || '');
+      const existingRows = await db.select().from(themes).where(eq(themes.id, id)).limit(1);
+      if (existingRows.length === 0) {
+        res.status(404).json({ error: 'Tema tidak ditemukan.' });
+        return;
+      }
+      const existingTheme = existingRows[0];
+
       const updates: Partial<typeof themes.$inferInsert> = {};
       if (typeof req.body?.name === 'string' && req.body.name.trim()) {
         updates.name = req.body.name.trim().slice(0, 80);
@@ -1271,9 +1594,6 @@ async function startServer() {
       if (typeof req.body?.thumbnailUrl === 'string' && isSafeMediaOrHttpUrl(req.body.thumbnailUrl)) {
         updates.thumbnailUrl = req.body.thumbnailUrl;
       }
-      if (typeof req.body?.componentKey === 'string') {
-        updates.componentKey = req.body.componentKey;
-      }
       if (typeof req.body?.defaultFont === 'string') {
         updates.defaultFont = req.body.defaultFont;
       }
@@ -1284,16 +1604,87 @@ async function startServer() {
         updates.isActive = req.body.isActive;
       }
 
+      let replacedFileCount: number | undefined;
+      const zipBase64 = typeof req.body?.zipBase64 === 'string' ? req.body.zipBase64.trim() : '';
+      if (zipBase64) {
+        let extracted;
+        try {
+          extracted = extractTemplateZip(zipBase64);
+        } catch (zipErr) {
+          res.status(400).json({
+            error: zipErr instanceof Error ? zipErr.message : 'File ZIP tidak valid.',
+          });
+          return;
+        }
+        await db.delete(themeFiles).where(eq(themeFiles.themeId, id));
+        const chunkSize = 25;
+        for (let i = 0; i < extracted.files.length; i += chunkSize) {
+          const chunk = extracted.files.slice(i, i + chunkSize).map((f) => ({
+            themeId: id,
+            filePath: f.filePath,
+            mimeType: f.mimeType,
+            contentBase64: f.contentBase64,
+            sizeBytes: f.sizeBytes,
+          }));
+          await db.insert(themeFiles).values(chunk);
+        }
+        updates.componentKey = `custom:${existingTheme.slug}`;
+        replacedFileCount = extracted.files.length;
+      }
+
       const [updated] = await db
         .update(themes)
         .set(updates)
         .where(eq(themes.id, id))
         .returning();
 
-      res.json({ theme: updated });
+      let previewSlug: string | undefined;
+      if (zipBase64) {
+        previewSlug = await ensureDemoInvitationForTheme(
+          updated.id,
+          updated.slug,
+          updated.thumbnailUrl,
+          req.profile!.id,
+        );
+      }
+
+      res.json({
+        theme: {
+          ...updated,
+          ...(replacedFileCount !== undefined ? { fileCount: replacedFileCount } : {}),
+          ...(previewSlug ? { previewSlug } : {}),
+        },
+      });
     } catch (error) {
       console.error('PATCH /api/admin/themes/:id error:', error);
       res.status(500).json({ error: 'Gagal memperbarui tema.' });
+    }
+  });
+
+  app.delete('/api/admin/themes/:id', requireAuth, requireAdmin, async (req, res) => {
+    try {
+      const id = String(req.params.id || '');
+      const existingRows = await db.select().from(themes).where(eq(themes.id, id)).limit(1);
+      if (existingRows.length === 0) {
+        res.status(404).json({ error: 'Tema tidak ditemukan.' });
+        return;
+      }
+      const target = existingRows[0];
+      if (!target.componentKey.startsWith('custom:')) {
+        res.status(400).json({
+          error: 'Tema bawaan sistem tidak dapat dihapus. Anda dapat menonaktifkannya.',
+        });
+        return;
+      }
+      // Clean up auto-created demo preview invitation if it belongs to showcase account
+      await db
+        .delete(invitations)
+        .where(and(eq(invitations.themeId, id), eq(invitations.slug, `demo-${target.slug}`)));
+      await db.delete(themes).where(eq(themes.id, id));
+      res.json({ ok: true });
+    } catch (error) {
+      console.error('DELETE /api/admin/themes/:id error:', error);
+      res.status(500).json({ error: 'Gagal menghapus tema.' });
     }
   });
 
@@ -1464,7 +1855,9 @@ async function startServer() {
 
   const port = Number(process.env['PORT'] || 3000);
   app.listen(port, '0.0.0.0', () => {
-    console.log(`JIGSA TECH server running on http://0.0.0.0:${port}`);
+    console.log(
+      `JIGSA TECH server running on http://0.0.0.0:${port} (database: ${getDatabaseProvider()})`,
+    );
   });
 }
 

@@ -40,6 +40,13 @@ const ADVENTURE_HUD_TEMPLATES = new Set([
   'animasi-petualangan-1',
 ]);
 
+const STAGE_THEME_BAR_TEMPLATES = new Set([
+  'jawa-keraton',
+  'betawi-bapang',
+  'bali-pura',
+  'kyoto-sakura',
+]);
+
 declare global {
   interface Window {
     __JIGSA_INVITATION_CACHE__?: Record<string, InvitationRecord>;
@@ -515,19 +522,33 @@ export default function InvitationPage() {
   }
 
   const componentKey = invitation.theme?.componentKey;
+  const isCustomZipTemplate = Boolean(componentKey && componentKey.startsWith('custom:'));
+  const isBuiltInTemplate = Boolean(componentKey && GITHUB_ANIMATED_TEMPLATES.has(componentKey));
 
-  // Render the exact native animated 2.5D papercut / editorial GitHub template
-  // hydrated dynamically with this invitation's live Cloud SQL PostgreSQL data.
-  if (componentKey && GITHUB_ANIMATED_TEMPLATES.has(componentKey)) {
+  // Render built-in animated templates OR Admin-uploaded custom ZIP templates
+  // hydrated dynamically with this invitation's live database data.
+  if (componentKey && (isBuiltInTemplate || isCustomZipTemplate)) {
     window.__JIGSA_INVITATION_CACHE__ = window.__JIGSA_INVITATION_CACHE__ || {};
     window.__JIGSA_INVITATION_CACHE__[invitation.slug] = invitation;
 
     const query = new URLSearchParams({ slug: invitation.slug });
     if (guestParam) query.set('to', guestParam);
-    const iframeSrc = `/templates/${componentKey}/index.html?${query.toString()}`;
+
+    const customSlug = isCustomZipTemplate
+      ? componentKey.slice('custom:'.length) || invitation.theme?.slug || ''
+      : '';
+    const iframeSrc = isCustomZipTemplate
+      ? `/uploaded-templates/${encodeURIComponent(customSlug)}/index.html?${query.toString()}`
+      : `/templates/${componentKey}/index.html?${query.toString()}`;
+
+    const backBtnPosition = ADVENTURE_HUD_TEMPLATES.has(componentKey)
+      ? 'top-[104px] left-3 sm:top-16 sm:left-3'
+      : STAGE_THEME_BAR_TEMPLATES.has(componentKey)
+        ? 'top-14 left-3 sm:top-4 sm:left-4'
+        : 'top-3 left-3 sm:top-4 sm:left-4';
 
     return (
-      <div className="fixed inset-0 w-screen h-dvh bg-[#110F0E] overflow-hidden">
+      <div className="fixed inset-0 w-full h-dvh bg-[#110F0E] overflow-hidden">
         <iframe
           key={`${componentKey}:${invitation.slug}:${guestParam}`}
           src={iframeSrc}
@@ -539,9 +560,7 @@ export default function InvitationPage() {
           to="/"
           aria-label="Kembali ke JIGSA TECH"
           title="Kembali ke JIGSA TECH"
-          className={`fixed left-3 z-50 h-8 px-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/55 hover:bg-black/75 text-white/90 text-xs font-medium backdrop-blur-md border border-white/15 transition-colors ${
-            ADVENTURE_HUD_TEMPLATES.has(componentKey) ? 'top-16' : 'top-4 left-4'
-          }`}
+          className={`fixed z-50 h-8 px-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/55 hover:bg-black/75 text-white/90 text-xs font-medium backdrop-blur-md border border-white/15 transition-colors ${backBtnPosition}`}
         >
           <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
           <span className="hidden sm:inline">JIGSA TECH</span>
@@ -559,7 +578,7 @@ export default function InvitationPage() {
   if (!isOpened) {
     return (
       <div
-        className="min-h-screen flex items-center justify-center relative overflow-hidden"
+        className="min-h-dvh flex items-center justify-center relative overflow-hidden"
         style={{ backgroundColor: palette.bg, color: '#FAF8F5' }}
       >
         <SafeImage
@@ -570,29 +589,29 @@ export default function InvitationPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30" />
 
-        <div className="relative z-10 w-full max-w-md mx-auto px-6 py-12 min-h-screen flex flex-col justify-between text-center">
-          <div className="space-y-2 pt-4">
-            <p className="text-xs tracking-[0.22em] uppercase text-[#FAF8F5]/80">
+        <div className="relative z-10 w-full max-w-md mx-auto px-5 sm:px-6 py-8 sm:py-12 min-h-dvh flex flex-col justify-between text-center">
+          <div className="space-y-2 pt-2 sm:pt-4">
+            <p className="text-[11px] sm:text-xs tracking-[0.22em] uppercase text-[#FAF8F5]/80">
               Undangan Pernikahan
             </p>
             <p className="text-xs text-[#FAF8F5]/70">{coupleData.city}</p>
           </div>
 
-          <div className="space-y-6 my-auto py-8">
-            <h1 className="font-serif text-5xl sm:text-6xl font-normal tracking-tight leading-none text-[#FAF8F5]">
+          <div className="space-y-5 sm:space-y-6 my-auto py-6 sm:py-8">
+            <h1 className="font-serif text-4xl sm:text-6xl font-normal tracking-tight leading-none text-[#FAF8F5]">
               {coupleData.groom.nickname}
-              <span className="block font-serif italic text-3xl sm:text-4xl my-2 opacity-80">
+              <span className="block font-serif italic text-2xl sm:text-4xl my-2 opacity-80">
                 &amp;
               </span>
               {coupleData.bride.nickname}
             </h1>
-            <p className="text-sm text-[#FAF8F5]/85">{coupleData.weddingDateLabel}</p>
+            <p className="text-xs sm:text-sm text-[#FAF8F5]/85">{coupleData.weddingDateLabel}</p>
           </div>
 
-          <div className="space-y-5 pb-4">
-            <div className="space-y-1.5 border-y border-white/20 py-4">
+          <div className="space-y-4 sm:space-y-5 pb-3 sm:pb-4">
+            <div className="space-y-1.5 border-y border-white/20 py-3.5 sm:py-4">
               <p className="text-xs text-[#FAF8F5]/75">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-              <p className="font-serif text-2xl text-[#FAF8F5]">
+              <p className="font-serif text-xl sm:text-2xl text-[#FAF8F5]">
                 {guestParam || 'Tamu Kehormatan'}
               </p>
             </div>
@@ -613,12 +632,12 @@ export default function InvitationPage() {
 
   return (
     <div
-      className="min-h-screen transition-colors duration-300"
+      className="min-h-dvh transition-colors duration-300 overflow-x-clip"
       style={{ backgroundColor: palette.bg, color: palette.text }}
     >
-      {/* Mobile-First Editorial Centered Column (max-w-[540px] on desktop with subtle side frame) */}
+      {/* Mobile-First Editorial Centered Column (full-width on mobile, framed column on tablet/desktop) */}
       <main
-        className="max-w-[540px] mx-auto min-h-screen border-x"
+        className="w-full max-w-[540px] md:max-w-[580px] mx-auto min-h-dvh sm:border-x"
         style={{ borderColor: palette.border }}
       >
         {/* Hero Editorial Header */}
@@ -749,13 +768,13 @@ export default function InvitationPage() {
         {/* Countdown */}
         {sectionConfig?.showCountdown !== false && (
           <section
-            className="px-7 sm:px-10 py-12 border-b text-center space-y-6"
+            className="px-5 sm:px-10 py-10 sm:py-12 border-b text-center space-y-5 sm:space-y-6"
             style={{ backgroundColor: palette.surface, borderColor: palette.border }}
           >
             <p className="text-xs tracking-[0.18em] uppercase" style={{ color: palette.muted }}>
               Menuju Hari Bahagia
             </p>
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-4 gap-2 sm:gap-3">
               {[
                 { label: 'Hari', value: countdown.days },
                 { label: 'Jam', value: countdown.hours },
@@ -764,13 +783,13 @@ export default function InvitationPage() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="py-4 px-2 rounded-md border"
+                  className="py-3 sm:py-4 px-1.5 sm:px-2 rounded-md border"
                   style={{ backgroundColor: palette.cardBg, borderColor: palette.border }}
                 >
-                  <p className="font-serif text-3xl sm:text-4xl tabular-nums leading-none">
+                  <p className="font-serif text-2xl sm:text-4xl tabular-nums leading-none">
                     {String(item.value).padStart(2, '0')}
                   </p>
-                  <p className="text-[11px] mt-1.5" style={{ color: palette.muted }}>
+                  <p className="text-[10px] sm:text-[11px] mt-1.5" style={{ color: palette.muted }}>
                     {item.label}
                   </p>
                 </div>
@@ -1278,7 +1297,7 @@ export default function InvitationPage() {
               src={lightboxUrl.url}
               alt={lightboxUrl.caption || 'Foto galeri'}
               referrerPolicy="no-referrer"
-              className="max-h-[80vh] mx-auto rounded-md object-contain"
+              className="max-h-[78dvh] max-w-full mx-auto rounded-md object-contain"
             />
             {lightboxUrl.caption && (
               <p className="text-sm text-white/80">{lightboxUrl.caption}</p>

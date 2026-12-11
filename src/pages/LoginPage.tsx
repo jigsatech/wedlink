@@ -6,7 +6,7 @@ import { EDITORIAL_ASSETS } from '../constants/assets.ts';
 import { SafeImage } from '../components/SafeImage.tsx';
 
 export default function LoginPage() {
-  const { profile, loginWithGoogle, loginWithEmail, bootstrapAdmin } = useAuth();
+  const { profile, loginWithEmail, bootstrapAdmin } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -34,19 +34,6 @@ export default function LoginPage() {
       })
       .catch(() => {});
   }, []);
-
-  const handleGoogleLogin = async () => {
-    setError('');
-    setSubmitting(true);
-    try {
-      const next = await loginWithGoogle();
-      navigate(next.role === 'admin' ? '/admin' : '/dashboard', { replace: true });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Gagal masuk dengan Google.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,8 +95,8 @@ export default function LoginPage() {
       </div>
 
       {/* Right Auth Form Column */}
-      <div className="lg:col-span-7 flex flex-col justify-between p-6 sm:p-12">
-        <div>
+      <div className="lg:col-span-7 flex flex-col justify-between p-5 sm:p-10 lg:p-12">
+        <div className="flex items-center justify-between gap-4">
           <Link
             to="/"
             className="inline-flex items-center gap-2 text-sm text-[#57534E] hover:text-[#1C1917] transition-colors"
@@ -117,9 +104,20 @@ export default function LoginPage() {
             <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             <span>Kembali ke Beranda</span>
           </Link>
+
+          <Link to="/" className="lg:hidden inline-flex items-center gap-2">
+            <img
+              src={EDITORIAL_ASSETS.brandLogo}
+              alt="JIGSA TECH logo"
+              className="w-7 h-7 object-contain mix-blend-multiply shrink-0"
+            />
+            <span className="font-serif text-lg font-semibold text-[#1C1917] leading-none">
+              JIGSA TECH
+            </span>
+          </Link>
         </div>
 
-        <div className="w-full max-w-md mx-auto py-10 space-y-8">
+        <div className="w-full max-w-md mx-auto py-8 sm:py-10 space-y-6 sm:space-y-8">
           <div className="space-y-2">
             <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1C1917]">
               {setupMode && needsAdminSetup ? 'Siapkan Akun Admin Pertama' : 'Masuk ke Dasbor'}
@@ -127,7 +125,7 @@ export default function LoginPage() {
             <p className="text-sm text-[#57534E]">
               {setupMode && needsAdminSetup
                 ? 'Buat kredensial administrator utama untuk mulai mengelola tema dan akun klien.'
-                : 'Masuk menggunakan akun Google (Admin/Klien) atau email dan kata sandi yang didaftarkan admin.'}
+                : 'Masuk menggunakan email dan kata sandi yang terdaftar pada sistem JIGSA TECH.'}
             </p>
           </div>
 
@@ -137,43 +135,6 @@ export default function LoginPage() {
               className="p-3.5 text-sm text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] rounded-md"
             >
               {error}
-            </div>
-          )}
-
-          {!setupMode && (
-            <div className="space-y-4">
-              <button
-                type="button"
-                onClick={handleGoogleLogin}
-                disabled={submitting}
-                className="w-full min-h-[44px] px-4 py-2.5 flex items-center justify-center gap-3 text-sm font-medium bg-white text-[#1C1917] border border-[#1C1917]/20 rounded-md hover:border-[#1C1917] transition-colors disabled:opacity-60"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="#4285F4"
-                    d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
-                  />
-                </svg>
-                <span>Masuk dengan Google</span>
-              </button>
-
-              <div className="relative flex items-center py-1">
-                <div className="flex-grow border-t border-[#1C1917]/12" />
-                <span className="shrink mx-3 text-xs text-[#78716C]">atau dengan email</span>
-                <div className="flex-grow border-t border-[#1C1917]/12" />
-              </div>
             </div>
           )}
 
@@ -265,7 +226,7 @@ export default function LoginPage() {
                 ? 'Memproses...'
                 : setupMode && needsAdminSetup
                   ? 'Aktifkan Akun Admin'
-                  : 'Masuk dengan Email'}
+                  : 'Masuk'}
             </button>
           </form>
 
